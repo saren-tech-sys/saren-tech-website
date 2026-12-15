@@ -1,0 +1,261 @@
+.saren-services-section {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  padding: 5.5rem 1.5rem 6rem;
+}
+
+.saren-services-sticky {
+  width: 100%;
+}
+
+.saren-services-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.saren-services-header {
+  max-width: 44rem;
+  margin-bottom: 2.75rem;
+}
+
+.saren-services-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.saren-services-heading {
+  margin-top: 0.75rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--color-black);
+}
+
+.saren-services-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.saren-services-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.saren-service-card {
+  position: relative;
+  padding: 2.25rem;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: var(--color-white);
+  opacity: 0.45;
+  transform: scale(0.985);
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saren-service-card.is-active {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(255, 90, 0, 0.45);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.06),
+    0 4px 16px rgba(255, 90, 0, 0.06);
+}
+
+.saren-service-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.saren-service-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  background-color: #f4f4f5;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #666666;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.saren-service-card.is-active .saren-service-number {
+  background-color: rgba(255, 90, 0, 0.1);
+  color: var(--color-primary);
+}
+
+.saren-service-divider {
+  height: 1px;
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease;
+}
+
+.saren-service-card.is-active .saren-service-divider {
+  background-color: rgba(255, 90, 0, 0.25);
+}
+
+.saren-service-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-black);
+}
+
+.saren-service-desc {
+  margin-top: 0.75rem;
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: #525252;
+}
+
+.saren-service-features {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.saren-service-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9125rem;
+  color: #262626;
+}
+
+.saren-feature-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background-color: #d4d4d4;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.saren-service-card.is-active .saren-feature-dot {
+  background-color: var(--color-primary);
+  transform: rotate(45deg);
+}
+
+.saren-service-link {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background-color: transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-black);
+  width: fit-content;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.saren-service-card.is-active .saren-service-link {
+  border-color: rgba(255, 90, 0, 0.35);
+  color: var(--color-primary);
+}
+
+.saren-service-link:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white) !important;
+}
+
+.saren-service-arrow {
+  transition: transform var(--transition-fast);
+}
+
+.saren-service-link:hover .saren-service-arrow {
+  transform: translateX(4px);
+}
+
+/* Desktop: Sticky-Track Scroll Lock through all 5 services */
+@media (min-width: 900px) {
+  .saren-services-section {
+    padding: 0 2rem;
+    height: 360vh;
+  }
+
+  .saren-services-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .saren-services-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .saren-services-heading {
+    font-size: 2.5rem;
+  }
+
+  .saren-services-layout {
+    grid-template-columns: 40% 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .saren-services-right {
+    height: clamp(410px, 58vh, 520px);
+    overflow-y: hidden;
+    padding: 2rem 0.5rem 6.5rem;
+    gap: 2.25rem;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 8%,
+      black 86%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 8%,
+      black 86%,
+      transparent 100%
+    );
+  }
+
+  .saren-service-card {
+    padding: 2.35rem 2.5rem;
+    min-height: 19.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .saren-service-title {
+    font-size: 1.85rem;
+  }
+}

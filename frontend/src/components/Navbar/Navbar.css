@@ -1,0 +1,268 @@
+.saren-navbar {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  width: 100%;
+  padding: 0 1rem;
+  z-index: 1000;
+  background-color: transparent;
+}
+
+.saren-navbar-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem;
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 9999px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.saren-navbar.is-scrolled .saren-navbar-container {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.12);
+}
+
+/* Brand Logo */
+.saren-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  background-color: transparent;
+}
+
+.saren-logo-img {
+  display: block;
+  height: 3rem;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Center Navigation Links */
+.saren-nav-center {
+  display: none;
+}
+
+.saren-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.saren-nav-link {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #222222;
+  padding: 0.35rem 0;
+  transition: color var(--transition-fast);
+}
+
+.saren-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width var(--transition-fast);
+}
+
+.saren-nav-link:hover,
+.saren-nav-link.active {
+  color: var(--color-primary);
+}
+
+.saren-nav-link:hover::after,
+.saren-nav-link.active::after {
+  width: 100%;
+}
+
+/* Right Actions */
+.saren-nav-actions {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.saren-login-link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-black);
+  transition: color var(--transition-fast);
+}
+
+.saren-login-link:hover,
+.saren-login-link.active {
+  color: var(--color-primary);
+}
+
+.saren-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.4rem;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--color-primary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.saren-cta-btn:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+/* Mobile Hamburger */
+.saren-hamburger {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 9999px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.saren-hamburger:hover {
+  border-color: var(--color-primary);
+}
+
+.saren-hamburger-line {
+  width: 1.15rem;
+  height: 2px;
+  background-color: #222222;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.saren-hamburger.is-open .saren-hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.saren-hamburger.is-open .saren-hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.saren-hamburger.is-open .saren-hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Glassmorphism Drawer */
+.saren-mobile-drawer {
+  max-width: var(--max-width);
+  margin: 0.625rem auto 0;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: max-height 0.35s ease, opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.saren-mobile-drawer.is-open {
+  max-height: 28rem;
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.saren-mobile-list {
+  padding: 0.85rem 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.saren-mobile-link {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #222222;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.saren-mobile-link:hover,
+.saren-mobile-link.active {
+  color: var(--color-primary);
+  padding-left: 0.85rem;
+}
+
+.saren-mobile-actions {
+  padding: 1rem 1.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.saren-mobile-login {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-black);
+  transition: color var(--transition-fast);
+}
+
+.saren-mobile-login:hover,
+.saren-mobile-login.active {
+  color: var(--color-primary);
+}
+
+.saren-mobile-cta {
+  flex: 1;
+  text-align: center;
+}
+
+/* Desktop Breakpoint */
+@media (min-width: 900px) {
+  .saren-navbar {
+    padding: 0 2rem;
+  }
+
+  .saren-navbar-container {
+    padding: 0.5rem 2rem;
+    height: 4.75rem;
+  }
+
+  .saren-logo-img {
+    height: 3.35rem;
+  }
+
+  .saren-nav-center {
+    display: block;
+  }
+
+  .saren-nav-actions {
+    display: flex;
+  }
+
+  .saren-hamburger,
+  .saren-mobile-drawer {
+    display: none;
+  }
+}
