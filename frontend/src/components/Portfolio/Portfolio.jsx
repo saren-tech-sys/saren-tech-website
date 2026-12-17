@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PROJECTS_DATA } from '../../data/projectsData';
 import ProjectItem from './ProjectItem';
 import './Portfolio.css';
@@ -110,6 +111,15 @@ export default function Portfolio() {
               />
             ))}
           </div>
+        </div>
+
+        <div className="saren-portfolio-cta">
+          <Link to="/projects" className="saren-portfolio-view-more">
+            View More
+            <span className="saren-portfolio-arrow" aria-hidden="true">
+              &rarr;
+            </span>
+          </Link>
         </div>
       </div>
     </section>

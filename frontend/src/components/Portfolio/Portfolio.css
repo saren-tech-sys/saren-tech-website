@@ -1,8 +1,8 @@
 .saren-portfolio-section {
   position: relative;
   overflow-x: hidden;
-  background: linear-gradient(180deg, #171717 0%, #0d0d0d 100%);
-  color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-black);
   padding: 5.5rem 1.5rem 6.5rem;
 }
 
@@ -15,8 +15,8 @@
   height: 540px;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 90, 0, 0.085) 0%,
-    rgba(255, 90, 0, 0.025) 45%,
+    rgba(255, 90, 0, 0.045) 0%,
+    rgba(255, 90, 0, 0.015) 45%,
     transparent 72%
   );
   pointer-events: none;
@@ -50,7 +50,7 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--color-white);
+  color: var(--color-black);
 }
 
 .saren-portfolio-dot {
@@ -61,7 +61,7 @@
   margin-top: 0.9rem;
   font-size: 1rem;
   line-height: 1.65;
-  color: #a3a3a3;
+  color: #525252;
 }
 
 /* Vertical Timeline */
@@ -79,9 +79,9 @@
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(255, 90, 0, 0.45) 8%,
-    rgba(255, 255, 255, 0.16) 50%,
-    rgba(255, 90, 0, 0.45) 92%,
+    rgba(255, 90, 0, 0.4) 8%,
+    rgba(0, 0, 0, 0.12) 50%,
+    rgba(255, 90, 0, 0.4) 92%,
     transparent 100%
   );
 }
@@ -90,6 +90,47 @@
   display: flex;
   flex-direction: column;
   gap: 4.5rem;
+}
+
+.saren-portfolio-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
+
+.saren-portfolio-view-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--color-primary);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.saren-portfolio-view-more:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 90, 0, 0.25);
+}
+
+.saren-portfolio-arrow {
+  transition: transform var(--transition-fast);
+}
+
+.saren-portfolio-view-more:hover .saren-portfolio-arrow {
+  transform: translateX(4px);
 }
 
 /* Tablet & Desktop */

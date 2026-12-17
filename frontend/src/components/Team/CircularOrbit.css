@@ -1,0 +1,326 @@
+.half-orbit-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.half-orbit-stage {
+  display: none;
+}
+
+/* Mobile Compact Navigation */
+.mobile-orbit-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.mobile-orbit-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: all 0.25s ease;
+}
+
+.mobile-orbit-btn:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+.mobile-orbit-btn.is-active {
+  border-color: var(--accent-orange);
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(255, 106, 0, 0.22);
+}
+
+/* Tablet & Desktop Sweeping Half-Circle Orbit */
+@media (min-width: 768px) {
+  .mobile-orbit-nav {
+    display: none;
+  }
+
+  .half-orbit-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    min-height: 620px;
+  }
+
+  .half-orbit-label-area {
+    position: relative;
+    z-index: 2;
+    padding-left: 2.5rem;
+    pointer-events: none;
+  }
+
+  .half-orbit-word {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    user-select: none;
+  }
+
+  /* Large Circle Extending Beyond Left Viewport Edge */
+  .half-orbit-circle {
+    position: absolute;
+    top: 50%;
+    left: -380px;
+    width: 680px;
+    height: 680px;
+    margin-top: -340px;
+    border-radius: 50%;
+    border: 1px solid rgba(26, 28, 32, 0.14);
+    transition: transform 550ms var(--team-ease);
+    will-change: transform;
+  }
+
+  /* Smooth 28deg rotation per member */
+  .orbit-step-0 {
+    transform: rotate(0deg);
+  }
+  .orbit-step-1 {
+    transform: rotate(-28deg);
+  }
+  .orbit-step-2 {
+    transform: rotate(-56deg);
+  }
+  .orbit-step-3 {
+    transform: rotate(-84deg);
+  }
+  .orbit-step-4 {
+    transform: rotate(-112deg);
+  }
+
+  /* Item centered exactly on the circle circumference */
+  .half-orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -1.25rem 0 0 -1.25rem;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.25s ease;
+  }
+
+  .half-orbit-item:hover {
+    color: var(--text-primary);
+  }
+
+  .half-orbit-item.is-active {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  /* Active orange dot sits dead-center on the 1px circle line */
+  .half-orbit-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: transparent;
+    transform: translate(-50%, -50%) scale(0);
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .half-orbit-item.is-active .half-orbit-dot {
+    background-color: var(--accent-orange);
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow:
+      0 0 0 6px rgba(255, 106, 0, 0.16),
+      0 0 18px rgba(255, 106, 0, 0.45);
+    animation: activeDotPulse 2.4s ease-in-out infinite;
+  }
+
+  /* Circumference Slots: outward +X always points radially away from circle */
+  .orbit-slot-0 {
+    transform: rotate(0deg) translate(340px);
+  }
+  .orbit-slot-1 {
+    transform: rotate(28deg) translate(340px);
+  }
+  .orbit-slot-2 {
+    transform: rotate(56deg) translate(340px);
+  }
+  .orbit-slot-3 {
+    transform: rotate(84deg) translate(340px);
+  }
+  .orbit-slot-4 {
+    transform: rotate(112deg) translate(340px);
+  }
+
+  /* Number sits radially 36px OUTSIDE the circle line and counter-rotates to stay upright */
+  .half-orbit-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    white-space: nowrap;
+    line-height: 1;
+    transition: transform 550ms var(--team-ease);
+    will-change: transform;
+  }
+
+  /* Step 0 (circle = 0deg) */
+  .orbit-step-0 .orbit-slot-0 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(0deg);
+  }
+  .orbit-step-0 .orbit-slot-1 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-28deg);
+  }
+  .orbit-step-0 .orbit-slot-2 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-56deg);
+  }
+  .orbit-step-0 .orbit-slot-3 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-84deg);
+  }
+  .orbit-step-0 .orbit-slot-4 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-112deg);
+  }
+
+  /* Step 1 (circle = -28deg) */
+  .orbit-step-1 .orbit-slot-0 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(28deg);
+  }
+  .orbit-step-1 .orbit-slot-1 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(0deg);
+  }
+  .orbit-step-1 .orbit-slot-2 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-28deg);
+  }
+  .orbit-step-1 .orbit-slot-3 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-56deg);
+  }
+  .orbit-step-1 .orbit-slot-4 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-84deg);
+  }
+
+  /* Step 2 (circle = -56deg) */
+  .orbit-step-2 .orbit-slot-0 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(56deg);
+  }
+  .orbit-step-2 .orbit-slot-1 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(28deg);
+  }
+  .orbit-step-2 .orbit-slot-2 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(0deg);
+  }
+  .orbit-step-2 .orbit-slot-3 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-28deg);
+  }
+  .orbit-step-2 .orbit-slot-4 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-56deg);
+  }
+
+  /* Step 3 (circle = -84deg) */
+  .orbit-step-3 .orbit-slot-0 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(84deg);
+  }
+  .orbit-step-3 .orbit-slot-1 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(56deg);
+  }
+  .orbit-step-3 .orbit-slot-2 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(28deg);
+  }
+  .orbit-step-3 .orbit-slot-3 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(0deg);
+  }
+  .orbit-step-3 .orbit-slot-4 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(-28deg);
+  }
+
+  /* Step 4 (circle = -112deg) */
+  .orbit-step-4 .orbit-slot-0 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(112deg);
+  }
+  .orbit-step-4 .orbit-slot-1 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(84deg);
+  }
+  .orbit-step-4 .orbit-slot-2 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(56deg);
+  }
+  .orbit-step-4 .orbit-slot-3 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(28deg);
+  }
+  .orbit-step-4 .orbit-slot-4 .half-orbit-number {
+    transform: translate(-50%, -50%) translateX(36px) rotate(0deg);
+  }
+}
+
+@keyframes activeDotPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 6px rgba(255, 106, 0, 0.16),
+      0 0 18px rgba(255, 106, 0, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 10px rgba(255, 106, 0, 0.08),
+      0 0 22px rgba(255, 106, 0, 0.55);
+  }
+}
+
+/* Large Desktop Sweeping Half-Circle */
+@media (min-width: 1120px) {
+  .half-orbit-label-area {
+    padding-left: 4.5rem;
+  }
+
+  .half-orbit-word {
+    font-size: 1.65rem;
+  }
+
+  .half-orbit-circle {
+    left: -500px;
+    width: 820px;
+    height: 820px;
+    margin-top: -410px;
+  }
+
+  .half-orbit-item {
+    font-size: 1.5rem;
+  }
+
+  .orbit-slot-0 {
+    transform: rotate(0deg) translate(410px);
+  }
+  .orbit-slot-1 {
+    transform: rotate(28deg) translate(410px);
+  }
+  .orbit-slot-2 {
+    transform: rotate(56deg) translate(410px);
+  }
+  .orbit-slot-3 {
+    transform: rotate(84deg) translate(410px);
+  }
+  .orbit-slot-4 {
+    transform: rotate(112deg) translate(410px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .half-orbit-item.is-active .half-orbit-dot {
+    animation: none;
+  }
+}

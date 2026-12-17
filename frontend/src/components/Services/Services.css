@@ -1,7 +1,28 @@
 .saren-services-section {
-  background-color: var(--color-white);
-  color: var(--color-black);
-  padding: 5.5rem 1.5rem 6rem;
+  --bg-sage-top: #e2ede4;
+  --bg-sage-mid: #eff5f0;
+  --bg-sage-bottom: #fafcfa;
+  --forest-ink: #122118;
+  --sage-muted: #4b5f52;
+  --saren-orange: #ff6a00;
+  --saren-amber: #ffb000;
+  --glass-surface: rgba(255, 255, 255, 0.72);
+  --line-soft: rgba(18, 33, 24, 0.08);
+  --line-orange: rgba(255, 106, 0, 0.45);
+
+  position: relative;
+  padding: 6rem 1.5rem;
+  color: var(--forest-ink);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-sage-mid);
+  background-image:
+    linear-gradient(180deg, var(--bg-sage-top) 0%, var(--bg-sage-mid) 30%, var(--bg-sage-bottom) 100%),
+    radial-gradient(circle at 8% 18%, rgba(105, 168, 122, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 92% 75%, rgba(255, 106, 0, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 75% 15%, rgba(255, 176, 0, 0.06) 0%, transparent 35%),
+    linear-gradient(to right, rgba(18, 33, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 33, 24, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
 .saren-services-sticky {
@@ -15,28 +36,32 @@
 }
 
 .saren-services-header {
-  max-width: 44rem;
-  margin-bottom: 2.75rem;
+  max-width: 680px;
+  margin-bottom: 3rem;
 }
 
 .saren-services-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  color: var(--saren-orange);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-primary);
+  background: rgba(255, 106, 0, 0.08);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 106, 0, 0.15);
+  margin-bottom: 1rem;
 }
 
 .saren-services-heading {
-  margin-top: 0.75rem;
-  font-size: 2rem;
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
   font-weight: 800;
-  line-height: 1.14;
+  line-height: 1.1;
   letter-spacing: -0.03em;
-  color: var(--color-black);
+  color: var(--forest-ink);
 }
 
 .saren-services-layout {
@@ -55,92 +80,119 @@
 .saren-service-card {
   position: relative;
   padding: 2.25rem;
-  border-radius: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background-color: var(--color-white);
-  opacity: 0.45;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  opacity: 0.55;
   transform: scale(0.985);
   transition:
     opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saren-service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  transition: background 0.35s ease;
 }
 
 .saren-service-card.is-active {
   opacity: 1;
   transform: scale(1);
-  border-color: rgba(255, 90, 0, 0.45);
   box-shadow:
-    0 20px 48px rgba(0, 0, 0, 0.06),
-    0 4px 16px rgba(255, 90, 0, 0.06);
+    0 30px 60px -20px rgba(18, 33, 24, 0.11),
+    0 6px 20px -6px rgba(255, 106, 0, 0.06);
+}
+
+.saren-service-card.is-active::before {
+  background: linear-gradient(
+    90deg,
+    var(--saren-orange) 0%,
+    var(--saren-amber) 55%,
+    rgba(105, 168, 122, 0.4) 100%
+  );
 }
 
 .saren-service-meta {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.1rem;
 }
 
 .saren-service-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.28rem 0.65rem;
-  border-radius: 9999px;
-  background-color: #f4f4f5;
-  font-size: 0.75rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(18, 33, 24, 0.06);
+  color: var(--sage-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #666666;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .saren-service-card.is-active .saren-service-number {
-  background-color: rgba(255, 90, 0, 0.1);
-  color: var(--color-primary);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 106, 0, 0.12),
+    rgba(255, 176, 0, 0.12)
+  );
+  color: var(--saren-orange);
 }
 
 .saren-service-divider {
   height: 1px;
   flex: 1;
-  background-color: rgba(0, 0, 0, 0.08);
+  background-color: var(--line-soft);
   transition: background-color 0.3s ease;
 }
 
 .saren-service-card.is-active .saren-service-divider {
-  background-color: rgba(255, 90, 0, 0.25);
+  background-color: rgba(255, 106, 0, 0.22);
 }
 
 .saren-service-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--color-black);
+  color: var(--forest-ink);
 }
 
 .saren-service-desc {
-  margin-top: 0.75rem;
-  font-size: 0.975rem;
+  margin-top: 0.8rem;
+  font-size: 1.02rem;
   line-height: 1.7;
-  color: #525252;
+  color: var(--sage-muted);
+  max-width: 520px;
 }
 
 .saren-service-features {
-  margin-top: 1.35rem;
+  margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.7rem;
 }
 
 .saren-service-feature-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  font-size: 0.9125rem;
-  color: #262626;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--forest-ink);
 }
 
 .saren-feature-dot {
@@ -148,48 +200,42 @@
   height: 7px;
   margin-top: 0.5rem;
   border-radius: 2px;
-  background-color: #d4d4d4;
+  background-color: rgba(18, 33, 24, 0.24);
   flex-shrink: 0;
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .saren-service-card.is-active .saren-feature-dot {
-  background-color: var(--color-primary);
+  background-color: var(--saren-orange);
   transform: rotate(45deg);
 }
 
 .saren-service-link {
-  margin-top: 1.75rem;
+  margin-top: 1.6rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  background-color: transparent;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-black);
+  gap: 0.55rem;
+  padding: 0.8rem 1.65rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--saren-orange);
+  background: transparent;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--saren-orange);
   width: fit-content;
-  transition:
-    color var(--transition-fast),
-    border-color var(--transition-fast),
-    background-color var(--transition-fast);
-}
-
-.saren-service-card.is-active .saren-service-link {
-  border-color: rgba(255, 90, 0, 0.35);
-  color: var(--color-primary);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .saren-service-link:hover {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white) !important;
+  background: linear-gradient(135deg, var(--saren-orange), #ff8229);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 12px 26px -8px rgba(255, 106, 0, 0.45);
+  transform: translateY(-2px);
 }
 
 .saren-service-arrow {
-  transition: transform var(--transition-fast);
+  transition: transform 0.25s ease;
 }
 
 .saren-service-link:hover .saren-service-arrow {
@@ -213,10 +259,6 @@
 
   .saren-services-header {
     margin-bottom: 2.25rem;
-  }
-
-  .saren-services-heading {
-    font-size: 2.5rem;
   }
 
   .saren-services-layout {
@@ -247,15 +289,11 @@
   }
 
   .saren-service-card {
-    padding: 2.35rem 2.5rem;
+    padding: 2.5rem;
     min-height: 19.5rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
     flex-shrink: 0;
-  }
-
-  .saren-service-title {
-    font-size: 1.85rem;
   }
 }

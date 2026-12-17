@@ -1,0 +1,225 @@
+.saren-team-section {
+  --bg-base: #f7f5f2;
+  --bg-card: rgba(255, 255, 255, 0.78);
+  --text-primary: #1a1c20;
+  --text-secondary: #5c6270;
+  --accent-orange: #ff6a00;
+  --accent-amber: #ffb000;
+  --border-subtle: rgba(26, 28, 32, 0.08);
+  --shadow-soft: 0 24px 50px -12px rgba(26, 28, 32, 0.08),
+    0 4px 16px -4px rgba(255, 106, 0, 0.06);
+  --team-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 4.5rem 1.5rem 5.5rem;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(255, 106, 0, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 80%, rgba(255, 176, 0, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, transparent 65%),
+    radial-gradient(rgba(26, 28, 32, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.saren-team-sticky {
+  width: 100%;
+}
+
+.saren-team-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.saren-team-left,
+.saren-team-center {
+  width: 100%;
+}
+
+.saren-team-right {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Right Floating Profile Card (Frosted Glass Look) */
+.team-photo-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 440px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-soft);
+  animation: teamPhotoReveal 520ms var(--team-ease) forwards;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.team-photo-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 106, 0, 0.06) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.team-photo-stage:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 32px 60px -15px rgba(26, 28, 32, 0.12),
+    0 8px 24px -6px rgba(255, 106, 0, 0.14);
+}
+
+.team-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.team-photo-placeholder {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.team-photo-number {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--accent-orange);
+}
+
+.team-photo-initials {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(26, 28, 32, 0.22);
+}
+
+.team-photo-hint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+@keyframes teamPhotoReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tablet & Desktop: Full-Screen Pinned 3-Part Composition */
+@media (min-width: 768px) {
+  .saren-team-section {
+    padding: 0;
+    height: 450vh;
+  }
+
+  .saren-team-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  .saren-team-layout {
+    grid-template-columns: 30% 42% 28%;
+    gap: 0;
+    padding-right: 2rem;
+  }
+
+  .saren-team-center {
+    padding: 0 2rem;
+    height: clamp(500px, 76vh, 660px);
+    overflow-y: hidden;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+  }
+
+  .team-center-track {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .team-center-slide {
+    height: clamp(500px, 76vh, 660px);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    opacity: 0.35;
+    transition: opacity 0.35s ease;
+  }
+
+  .team-center-slide.is-active {
+    opacity: 1;
+  }
+
+  .team-photo-stage {
+    max-width: 310px;
+    height: 410px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .saren-team-layout {
+    grid-template-columns: 32% 40% 28%;
+    padding-right: 4rem;
+  }
+
+  .saren-team-center {
+    padding: 0 3rem;
+  }
+
+  .team-photo-stage {
+    max-width: 340px;
+    height: 440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-photo-stage {
+    animation: none;
+  }
+}

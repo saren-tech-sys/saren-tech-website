@@ -2,6 +2,7 @@ import Navbar from '../components/Navbar/Navbar';
 import Hero from '../components/Hero/Hero';
 import Services from '../components/Services/Services';
 import Portfolio from '../components/Portfolio/Portfolio';
+import Team from '../components/Team/Team';
 import './Home.css';
 
 export default function Home() {
@@ -12,6 +13,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Portfolio />
+        <Team />
       </main>
     </div>
   );
