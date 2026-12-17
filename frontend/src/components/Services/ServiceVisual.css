@@ -114,19 +114,35 @@
 
 @media (min-width: 900px) {
   .service-visual-frame {
-    padding: 1.4rem;
+    padding: clamp(1rem, 2vw, 1.4rem);
   }
 
   .service-visual-grid {
     grid-template-columns: 1.32fr 0.9fr;
-    gap: 1rem;
+    gap: clamp(0.75rem, 1.4vh, 1rem);
+  }
+
+  .visual-node {
+    padding: clamp(0.9rem, 2vh, 1.5rem) 0.85rem;
   }
 
   .visual-node-website {
-    min-height: 7.75rem;
+    min-height: clamp(5.25rem, 11vh, 7.75rem);
   }
 
   .visual-node-mobile {
-    min-height: 12.75rem;
+    min-height: clamp(9rem, 19vh, 12.75rem);
+  }
+
+  .visual-node-software {
+    min-height: clamp(4.5rem, 9vh, 5.75rem);
+  }
+
+  .visual-node-video {
+    min-height: clamp(4.25rem, 8.5vh, 5.25rem);
+  }
+
+  .visual-node-marketing {
+    min-height: clamp(3.75rem, 7.5vh, 4.5rem);
   }
 }

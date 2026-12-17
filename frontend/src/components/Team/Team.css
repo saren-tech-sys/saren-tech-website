@@ -205,16 +205,16 @@
 @media (min-width: 1120px) {
   .saren-team-layout {
     grid-template-columns: 32% 40% 28%;
-    padding-right: 4rem;
+    padding-right: clamp(2rem, 4vw, 4rem);
   }
 
   .saren-team-center {
-    padding: 0 3rem;
+    padding: 0 clamp(1.5rem, 3vw, 3rem);
   }
 
   .team-photo-stage {
-    max-width: 340px;
-    height: 440px;
+    max-width: clamp(270px, 24vw, 340px);
+    height: clamp(350px, 58vh, 440px);
   }
 }
 

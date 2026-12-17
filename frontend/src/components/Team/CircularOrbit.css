@@ -281,8 +281,8 @@
   }
 }
 
-/* Large Desktop Sweeping Half-Circle */
-@media (min-width: 1120px) {
+/* Large Desktop Sweeping Half-Circle (only when viewport height is tall enough) */
+@media (min-width: 1120px) and (min-height: 780px) {
   .half-orbit-label-area {
     padding-left: 4.5rem;
   }
