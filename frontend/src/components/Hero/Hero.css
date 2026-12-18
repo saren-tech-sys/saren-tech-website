@@ -8,6 +8,8 @@
   justify-content: center;
   overflow: hidden;
   padding: clamp(5.5rem, 11vh, 7.25rem) 1.25rem 2rem;
+  border-left: clamp(10px, 1.8vw, 28px) solid var(--color-white);
+  border-right: clamp(10px, 1.8vw, 28px) solid var(--color-white);
 }
 
 .saren-hero-bg {

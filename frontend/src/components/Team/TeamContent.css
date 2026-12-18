@@ -31,15 +31,16 @@
 .team-content-designation {
   color: var(--accent-orange);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   margin: 0.75rem 0 1.25rem;
 }
 
 .team-content-description {
   color: var(--text-secondary);
-  font-size: 1.02rem;
-  line-height: 1.7;
-  max-width: 440px;
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.72;
+  max-width: 460px;
 }
 
 .team-content-skills {
@@ -50,15 +51,14 @@
 }
 
 .team-content-skill-tag {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
-  padding: 0.45rem 1rem;
+  padding: 0.48rem 1.05rem;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(17, 18, 21, 0.06);
   transition: all 0.25s ease;
 }
 

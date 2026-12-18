@@ -81,17 +81,9 @@ export default function Portfolio() {
       id="projects"
       aria-label="Latest Works"
     >
-      <div className="saren-portfolio-glow" aria-hidden="true" />
-
       <div className="saren-portfolio-container">
         <div className="saren-portfolio-header">
-          <p className="saren-portfolio-eyebrow">OUR WORK</p>
-          <h2 className="saren-portfolio-heading">
-            Latest Works<span className="saren-portfolio-dot">.</span>
-          </h2>
-          <p className="saren-portfolio-subtitle">
-            Turning ideas into digital experiences that make an impact.
-          </p>
+          <h2 className="saren-portfolio-heading">Latest Works</h2>
         </div>
 
         <div className="saren-timeline">

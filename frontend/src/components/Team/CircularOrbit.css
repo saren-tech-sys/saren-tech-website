@@ -80,7 +80,7 @@
     height: 680px;
     margin-top: -340px;
     border-radius: 50%;
-    border: 1px solid rgba(26, 28, 32, 0.14);
+    border: 2px solid rgba(17, 18, 21, 0.28);
     transition: transform 550ms var(--team-ease);
     will-change: transform;
   }
@@ -112,9 +112,9 @@
     margin: -1.25rem 0 0 -1.25rem;
     background: transparent;
     border: none;
-    color: var(--text-secondary);
+    color: #4a4e57;
     font-size: 1.35rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.04em;
     transition: color 0.25s ease;
   }
