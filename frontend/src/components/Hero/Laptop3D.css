@@ -1,0 +1,41 @@
+.laptop3d-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 58vh, 540px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.laptop3d-canvas-wrap canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+.laptop3d-css3d-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.laptop3d-css-screen-host {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.laptop3d-fallback {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 960px) {
+  .laptop3d-canvas-wrap {
+    height: clamp(420px, 68vh, 580px);
+  }
+}

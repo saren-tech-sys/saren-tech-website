@@ -12,12 +12,19 @@
 }
 
 .team-content-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--accent-orange);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  background: rgba(255, 90, 0, 0.09);
+  border: 1px solid rgba(255, 90, 0, 0.2);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .team-content-name {
@@ -51,22 +58,23 @@
 }
 
 .team-content-skill-tag {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.88);
   color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   padding: 0.48rem 1.05rem;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(17, 18, 21, 0.06);
-  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.07);
+  transition: all 0.25s var(--team-ease);
 }
 
 .team-content-skill-tag:hover {
+  background: #ffffff;
   border-color: var(--accent-orange);
   color: var(--accent-orange);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(255, 106, 0, 0.12);
+  box-shadow: 0 8px 18px rgba(255, 90, 0, 0.14);
 }
 
 .team-content-socials {

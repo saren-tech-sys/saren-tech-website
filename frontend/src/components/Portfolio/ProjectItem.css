@@ -32,7 +32,7 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background-color: var(--color-white);
+  background-color: #3a404c;
   border: 2px solid var(--color-primary);
   transition:
     border-color 0.35s ease,
@@ -43,8 +43,8 @@
 
 .timeline-row.is-active .timeline-node {
   border-color: var(--color-primary);
-  background-color: var(--color-white);
-  box-shadow: 0 0 0 4px rgba(255, 90, 0, 0.16);
+  background-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(255, 90, 0, 0.18);
   transform: scale(1.15);
 }
 
@@ -151,7 +151,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--color-black);
+  color: var(--color-white);
 }
 
 .timeline-project-category {
@@ -165,7 +165,7 @@
   margin-top: 1rem;
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #525252;
+  color: #e2e6ee;
   max-width: 34rem;
 }
 
@@ -179,16 +179,16 @@
 .timeline-tech-tag {
   padding: 0.35rem 0.9rem;
   border-radius: 9999px;
-  border: 1px solid #d4d4d4;
-  background-color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.08);
   font-size: 0.78rem;
   font-weight: 500;
-  color: #333333;
+  color: #f4f6f9;
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .timeline-row.is-active .timeline-tech-tag {
-  border-color: rgba(255, 90, 0, 0.4);
+  border-color: rgba(255, 90, 0, 0.5);
 }
 
 .timeline-view-link {
@@ -205,8 +205,8 @@
 }
 
 .timeline-view-link:hover {
-  color: var(--color-black);
-  border-bottom-color: var(--color-black);
+  color: var(--color-white);
+  border-bottom-color: var(--color-white);
 }
 
 /* Tablet & Desktop: Center Vertical Timeline & Alternating Left/Right Rows */

@@ -114,6 +114,30 @@ export default function Portfolio() {
           </Link>
         </div>
       </div>
+
+      <div className="saren-portfolio-bottom-seam" aria-hidden="true">
+        <svg
+          className="saren-portfolio-seam-svg"
+          viewBox="0 0 1440 76"
+          preserveAspectRatio="none"
+        >
+          <polygon points="0,24 720,74 1440,8 1440,76 0,76" fill="#eef2f7" />
+          <polyline
+            points="0,24 720,74 1440,8"
+            fill="none"
+            stroke="rgba(255, 255, 255, 0.85)"
+            strokeWidth="2"
+          />
+          <polyline
+            points="540,61 720,74 900,57"
+            fill="none"
+            stroke="#ff5a00"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
     </section>
   );
 }

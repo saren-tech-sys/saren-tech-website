@@ -17,28 +17,29 @@
 }
 
 .mobile-orbit-btn {
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.05rem;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
   color: var(--text-secondary);
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  transition: all 0.25s ease;
+  transition: all 0.25s var(--team-ease);
 }
 
 .mobile-orbit-btn:hover {
   border-color: var(--accent-orange);
   color: var(--accent-orange);
+  background: #ffffff;
 }
 
 .mobile-orbit-btn.is-active {
   border-color: var(--accent-orange);
   background-color: var(--accent-orange);
   color: #ffffff;
-  box-shadow: 0 6px 14px rgba(255, 106, 0, 0.22);
+  box-shadow: 0 8px 18px rgba(255, 90, 0, 0.25);
 }
 
 /* Tablet & Desktop Sweeping Half-Circle Orbit */
@@ -65,10 +66,24 @@
 
   .half-orbit-word {
     font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 800;
+    letter-spacing: 0.14em;
     color: var(--text-primary);
     user-select: none;
+    position: relative;
+    padding-left: 0.9rem;
+  }
+
+  .half-orbit-word::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 1.15em;
+    border-radius: 999px;
+    background-color: var(--accent-orange);
   }
 
   /* Large Circle Extending Beyond Left Viewport Edge */
@@ -80,7 +95,8 @@
     height: 680px;
     margin-top: -340px;
     border-radius: 50%;
-    border: 2px solid rgba(17, 18, 21, 0.28);
+    border: 2px solid rgba(17, 18, 21, 0.22);
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.22);
     transition: transform 550ms var(--team-ease);
     will-change: transform;
   }
@@ -112,20 +128,23 @@
     margin: -1.25rem 0 0 -1.25rem;
     background: transparent;
     border: none;
-    color: #4a4e57;
+    color: var(--text-secondary);
+    opacity: 0.65;
     font-size: 1.35rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    transition: color 0.25s ease;
+    transition: color 0.25s ease, opacity 0.25s ease;
   }
 
   .half-orbit-item:hover {
     color: var(--text-primary);
+    opacity: 1;
   }
 
   .half-orbit-item.is-active {
     color: var(--text-primary);
-    font-weight: 700;
+    opacity: 1;
+    font-weight: 800;
   }
 
   /* Active orange dot sits dead-center on the 1px circle line */

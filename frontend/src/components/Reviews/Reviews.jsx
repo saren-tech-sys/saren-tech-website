@@ -13,6 +13,25 @@ export default function Reviews() {
       id="reviews"
       aria-label="Client Reviews"
     >
+      <div className="saren-reviews-separator" aria-hidden="true">
+        <svg
+          className="saren-reviews-wave"
+          viewBox="0 0 1440 72"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,0 L1440,0 L1440,26 C1120,70 480,-6 0,54 Z"
+            fill="#edf1f5"
+          />
+          <path
+            d="M0,54 C480,-6 1120,70 1440,26"
+            fill="none"
+            stroke="#ffd4bc"
+            strokeWidth="2.2"
+            strokeOpacity="0.65"
+          />
+        </svg>
+      </div>
       <div className="saren-reviews-container">
         {/* Left: Editorial Heading & Controls */}
         <div className="saren-reviews-left">
