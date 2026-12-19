@@ -7,7 +7,7 @@ const REVEAL_RULES = [
   },
   {
     selector:
-      '.saren-faq-item, .about-bento-card, .about-pillar-col, .services-process-card, .services-page-card, .services-engage-row, .contact-next-step, .saren-service-card',
+      '.saren-faq-item, .about-bento-card, .about-pillar-col, .services-process-card, .services-page-card, .services-engage-row, .contact-next-step',
     effect: 'tilt-up',
     stagger: true,
   },

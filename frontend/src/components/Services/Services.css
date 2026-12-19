@@ -125,12 +125,10 @@
 }
 
 .saren-service-card.is-active::before {
-  background: linear-gradient(
-    90deg,
-    var(--saren-orange) 0%,
-    var(--saren-amber) 60%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      var(--saren-orange) 0%,
+      var(--saren-amber) 60%,
+      transparent 100%);
 }
 
 .saren-service-meta {
@@ -320,20 +318,16 @@
     overflow-y: hidden;
     padding: 1.5rem 0.5rem 5.5rem;
     gap: 2rem;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 8%,
-      black 86%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 8%,
-      black 86%,
-      transparent 100%
-    );
+    -webkit-mask-image: linear-gradient(to bottom,
+        transparent 0%,
+        black 8%,
+        black 86%,
+        transparent 100%);
+    mask-image: linear-gradient(to bottom,
+        transparent 0%,
+        black 8%,
+        black 86%,
+        transparent 100%);
   }
 
   .saren-service-card {
@@ -380,7 +374,7 @@
     font-size: 1.18rem;
   }
 
-  .saren-service-description {
+  .saren-service-desc {
     margin-top: 0.4rem;
     font-size: 0.88rem;
     line-height: 1.52;
