@@ -49,42 +49,9 @@ export default function AboutPage() {
       <Navbar />
 
       <main>
-        {/* 1. Light Editorial Masthead (Distinct from Dark Homepage Hero) */}
-        <section className="about-masthead" aria-label="About SAREN TECH">
-          <div className="about-wrap">
-            <div className="about-masthead-meta">
-              <span className="about-meta-pill">STUDIO PROFILE</span>
-              <span className="about-meta-tagline">BUILD. CREATE. GROW.</span>
-            </div>
+       
 
-            <h1 className="about-masthead-title">
-              We&apos;re{' '}
-              <span className="about-masthead-orange">SAREN TECH</span> — a
-              digital product &amp; software studio turning ambitious ideas into
-              lasting experiences.
-            </h1>
-
-            <div className="about-masthead-bottom">
-              <p className="about-masthead-lead">
-                Founded on a simple belief: <strong>Your Vision. Our Mission.</strong>{' '}
-                We partner with founders, growing businesses, and brands to
-                design, engineer, and scale high-performing websites, mobile
-                apps, and custom software.
-              </p>
-
-              <div className="about-masthead-links">
-                <Link to="/contact" className="about-pill-btn">
-                  Work With Us &rarr;
-                </Link>
-                <Link to="/projects" className="about-text-link">
-                  See Selected Works
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. Scrolling Discipline Ticker Strip */}
+        {/* 2. Discipline Strip */}
         <div className="about-discipline-strip" aria-label="Core Disciplines">
           <div className="about-wrap about-discipline-inner">
             {DISCIPLINES.map((item) => (
@@ -96,11 +63,10 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* 3. Asymmetric Editorial Bento (Dark + Orange + Light Collage) */}
+        {/* 3. Asymmetric Editorial Bento */}
         <section className="about-bento-section" aria-label="Who We Are">
           <div className="about-wrap">
             <div className="about-bento-grid">
-              {/* Wide Dark Anchor Tile */}
               <article className="about-bento-tile about-bento-tile--dark">
                 <span className="about-tile-kicker">OUR IDENTITY</span>
                 <h2 className="about-tile-heading">
@@ -114,7 +80,6 @@ export default function AboutPage() {
                 </p>
               </article>
 
-              {/* Signature Orange Statement Tile */}
               <article className="about-bento-tile about-bento-tile--orange">
                 <span className="about-tile-kicker">MANIFESTO</span>
                 <p className="about-tile-quote">
@@ -125,7 +90,6 @@ export default function AboutPage() {
                 </span>
               </article>
 
-              {/* Light Tile 1 */}
               <article className="about-bento-tile about-bento-tile--light">
                 <span className="about-tile-kicker">ARCHITECTURE</span>
                 <h3 className="about-tile-subheading">
@@ -138,7 +102,6 @@ export default function AboutPage() {
                 </p>
               </article>
 
-              {/* Light Tile 2 */}
               <article className="about-bento-tile about-bento-tile--light">
                 <span className="about-tile-kicker">COLLABORATION</span>
                 <h3 className="about-tile-subheading">
@@ -159,25 +122,27 @@ export default function AboutPage() {
           aria-label="Our Philosophy"
         >
           <div className="about-wrap about-manifesto-grid">
-            <div className="about-manifesto-tabs" role="tablist">
+            <div className="about-manifesto-nav">
               <p className="about-manifesto-eyebrow">HOW WE THINK</p>
-              {MANIFESTO_TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  className={`about-manifesto-tab ${
-                    activeTab === tab.id ? 'is-active' : ''
-                  }`}
-                  onClick={() => setActiveTab(tab.id)}
-                >
-                  <span>{tab.label}</span>
-                  <span className="about-tab-arrow" aria-hidden="true">
-                    &rarr;
-                  </span>
-                </button>
-              ))}
+              <div className="about-manifesto-tabs" role="tablist">
+                {MANIFESTO_TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab.id}
+                    className={`about-manifesto-tab ${
+                      activeTab === tab.id ? 'is-active' : ''
+                    }`}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    <span>{tab.label}</span>
+                    <span className="about-tab-arrow" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="about-manifesto-panel" role="tabpanel">
@@ -194,7 +159,7 @@ export default function AboutPage() {
           <div className="about-wrap">
             <div className="about-roster-head">
               <div>
-                <span className="about-meta-pill">THE TEAM</span>
+                <span className="about-meta-kicker">THE TEAM</span>
                 <h2 className="about-roster-title">
                   The People Behind SAREN TECH
                 </h2>

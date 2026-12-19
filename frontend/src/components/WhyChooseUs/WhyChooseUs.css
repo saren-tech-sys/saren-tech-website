@@ -475,3 +475,63 @@
     gap: 1.75rem;
   }
 }
+
+@media (max-width: 719px) {
+  .saren-why-section {
+    padding: 3.75rem 1.25rem 4.25rem;
+  }
+
+  .saren-why-header {
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .saren-why-subtitle {
+    margin-top: 0.75rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .saren-why-grid {
+    gap: 1rem;
+  }
+
+  .saren-why-card {
+    padding: 1rem;
+    border-radius: 18px;
+  }
+
+  .saren-why-visual {
+    height: 108px;
+    border-radius: 13px;
+    padding: 0.75rem;
+  }
+
+  .saren-why-code-lines {
+    font-size: 0.7rem;
+  }
+
+  .saren-why-card-body {
+    padding: 0.95rem 0.25rem 0.25rem;
+  }
+
+  .saren-why-card-title {
+    font-size: 1.1rem;
+  }
+
+  .saren-why-card-desc {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .saren-why-actions {
+    margin-top: 2rem;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .saren-why-cta {
+    padding: 0.8rem 1.65rem;
+    font-size: 0.9rem;
+  }
+}

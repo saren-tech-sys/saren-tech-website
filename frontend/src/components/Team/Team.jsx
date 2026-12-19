@@ -16,8 +16,10 @@ export default function Team() {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(min-width: 768px)');
+    let rafId = null;
 
-    const handleScroll = () => {
+    const runScrollUpdate = () => {
+      rafId = null;
       const section = sectionRef.current;
       const centerTrack = centerTrackRef.current;
       if (!section) return;
@@ -45,17 +47,19 @@ export default function Team() {
       setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
     };
 
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(runScrollUpdate);
+    };
+
     const setupScroll = () => {
-      const matches = mediaQuery.matches;
-      setIsDesktop(matches);
+      setIsDesktop(mediaQuery.matches);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
 
-      if (matches) {
-        requestAnimationFrame(handleScroll);
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        window.addEventListener('resize', handleScroll, { passive: true });
-      }
+      handleScroll();
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', handleScroll, { passive: true });
     };
 
     setupScroll();
@@ -65,14 +69,16 @@ export default function Team() {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
       mediaQuery.removeEventListener('change', setupScroll);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 
   const handleSelectMember = (index) => {
     setActiveIndex(index);
     const section = sectionRef.current;
-    if (window.matchMedia('(min-width: 768px)').matches && section) {
+    if (section) {
       const totalTrack = section.offsetHeight - window.innerHeight;
+      if (totalTrack <= 0) return;
       const sectionTop = section.getBoundingClientRect().top + window.scrollY;
       const targetY =
         sectionTop + (index / (TEAM_DATA.length - 1)) * totalTrack;

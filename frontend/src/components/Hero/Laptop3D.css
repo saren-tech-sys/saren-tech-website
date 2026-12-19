@@ -1,10 +1,11 @@
 .laptop3d-canvas-wrap {
   position: relative;
   width: 100%;
-  height: clamp(320px, 58vh, 540px);
+  height: clamp(240px, 68vw, 380px);
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 .laptop3d-canvas-wrap canvas {

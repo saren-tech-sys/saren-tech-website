@@ -2,8 +2,8 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
-  padding-left: 2.5rem;
+  gap: 1.5rem;
+  padding-left: 1.85rem;
   opacity: 0;
   transform: translateY(28px);
   transition:
@@ -27,25 +27,7 @@
 }
 
 .timeline-node {
-  position: relative;
-  z-index: 2;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background-color: #3a404c;
-  border: 2px solid var(--color-primary);
-  transition:
-    border-color 0.35s ease,
-    background-color 0.35s ease,
-    box-shadow 0.35s ease,
-    transform 0.35s ease;
-}
-
-.timeline-row.is-active .timeline-node {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(255, 90, 0, 0.18);
-  transform: scale(1.15);
+  display: none;
 }
 
 .timeline-connector {

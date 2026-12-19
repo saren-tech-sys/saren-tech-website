@@ -68,16 +68,8 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Right: Login + Let's Talk CTA */}
+        {/* Right: Let's Talk CTA */}
         <div className="saren-nav-actions">
-          <NavLink
-            to="/login"
-            className={({ isActive }) =>
-              `saren-login-link${isActive ? ' active' : ''}`
-            }
-          >
-            Login
-          </NavLink>
           <Link to="/contact" className="saren-cta-btn">
             Let&apos;s Talk
           </Link>
@@ -116,15 +108,6 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="saren-mobile-actions">
-          <NavLink
-            to="/login"
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              `saren-mobile-login${isActive ? ' active' : ''}`
-            }
-          >
-            Login
-          </NavLink>
           <Link to="/contact" onClick={closeMenu} className="saren-cta-btn saren-mobile-cta">
             Let&apos;s Talk
           </Link>

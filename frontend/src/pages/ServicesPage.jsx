@@ -8,27 +8,50 @@ import './ServicesPage.css';
 
 const ENGAGEMENT_MODELS = [
   {
+    id: 'fixed',
+    num: '01',
     tag: 'FIXED SCOPE',
     title: 'Project-Based Delivery',
     description:
       'Ideal for launching a company website, MVP mobile app, or targeted campaign with clearly defined milestones and timelines.',
+    highlights: [
+      'Best for: New Websites & MVPs',
+      'Weekly Milestone Demos',
+      'Clear Scope & Launch Timeline',
+    ],
   },
   {
+    id: 'dedicated',
+    num: '02',
     tag: 'DEDICATED TEAM',
     title: 'Ongoing Product Engineering',
     description:
       'Continuous full-stack development, UI refinements, and feature rollouts built around your evolving product roadmap.',
+    highlights: [
+      'Best for: Scaling Platforms & Apps',
+      'Direct Slack / Sprint Collaboration',
+      'Continuous Feature & API Delivery',
+    ],
   },
   {
+    id: 'retainer',
+    num: '03',
     tag: 'GROWTH & MEDIA',
     title: 'Content & Marketing Retainer',
     description:
       'Consistent brand video production, SEO optimization, and conversion-focused campaigns to sustain customer growth.',
+    highlights: [
+      'Best for: Brand Reach & Leads',
+      'Monthly Video & Content Drops',
+      'SEO & Funnel Performance Tracking',
+    ],
   },
 ];
 
 export default function ServicesPage() {
   const [selectedId, setSelectedId] = useState('all');
+  const [mobileExpandedId, setMobileExpandedId] = useState(SERVICES_DATA[0].id);
+  const [activeModelId, setActiveModelId] = useState(ENGAGEMENT_MODELS[0].id);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -44,31 +67,76 @@ export default function ServicesPage() {
       <Navbar />
 
       <main>
-        {/* 1. Clean Light Editorial Header */}
+        {/* 1. Architectural Split Header + Interactive Capability Matrix */}
         <section className="services-page-hero" aria-label="Our Services">
           <div className="services-page-container">
             <div className="services-page-header-split">
-              <div>
-                <span className="services-page-eyebrow services-page-eyebrow--light">
-                  CAPABILITIES
-                </span>
+              <div className="services-page-hero-left">
+                <span className="services-page-kicker">CAPABILITIES</span>
                 <h1 className="services-page-title">
                   Digital Solutions{' '}
                   <span className="services-page-accent">
                     Built to Perform.
                   </span>
                 </h1>
+                <p className="services-page-lead">
+                  From high-speed websites and mobile applications to custom
+                  backend software, video storytelling, and digital marketing —
+                  we build everything needed to take your business online.
+                </p>
               </div>
 
-              <p className="services-page-lead">
-                From high-speed websites and mobile applications to custom
-                backend software, video storytelling, and digital marketing — we
-                build everything needed to take your business online.
-              </p>
+              {/* Right: Interactive Capability Matrix */}
+              <div
+                className="services-matrix-card"
+                aria-label="Service Quick Selector"
+              >
+                <div className="services-matrix-top">
+                  <span className="services-matrix-label">
+                    CORE DISCIPLINES
+                  </span>
+                  <button
+                    type="button"
+                    className={`services-matrix-all ${
+                      selectedId === 'all' ? 'is-active' : ''
+                    }`}
+                    onClick={() => setSelectedId('all')}
+                  >
+                    View All ({SERVICES_DATA.length})
+                  </button>
+                </div>
+
+                <div className="services-matrix-grid">
+                  {SERVICES_DATA.map((service) => {
+                    const IconComponent = service.icon;
+                    const isSelected = selectedId === service.id;
+                    return (
+                      <button
+                        key={service.id}
+                        type="button"
+                        className={`services-matrix-tile ${
+                          isSelected ? 'is-selected' : ''
+                        }`}
+                        onClick={() =>
+                          setSelectedId(isSelected ? 'all' : service.id)
+                        }
+                      >
+                        <span className="services-matrix-icon">
+                          <IconComponent />
+                        </span>
+                        <span className="services-matrix-name">
+                          {service.visualLabel}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
+            {/* Segmented Tab Dock */}
             <div
-              className="services-page-filter-row"
+              className="services-page-filter-dock"
               role="tablist"
               aria-label="Filter services"
             >
@@ -108,15 +176,50 @@ export default function ServicesPage() {
         >
           <div className="services-page-container">
             <div className="services-page-list">
-              {visibleServices.map((service) => {
+              {visibleServices.map((service, index) => {
                 const IconComponent = service.icon;
+                const isReversed = index % 2 === 1;
+                const isExpanded =
+                  selectedId !== 'all' || mobileExpandedId === service.id;
                 return (
                   <article
                     key={service.id}
                     id={`service-${service.id}`}
-                    className="services-page-card"
+                    className={`services-page-card${
+                      isReversed ? ' is-reversed' : ''
+                    }${isExpanded ? ' is-expanded' : ''}`}
                   >
-                    <div>
+                    {/* Mobile Compact Accordion Trigger */}
+                    <button
+                      type="button"
+                      className="services-page-mobile-trigger"
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setMobileExpandedId((prev) =>
+                          prev === service.id ? '' : service.id
+                        )
+                      }
+                    >
+                      <span className="services-page-icon-wrap">
+                        <IconComponent />
+                      </span>
+                      <span className="services-page-mobile-meta">
+                        <span className="services-page-mobile-label">
+                          {service.visualLabel}
+                        </span>
+                        <span className="services-page-mobile-title">
+                          {service.title}
+                        </span>
+                      </span>
+                      <span
+                        className="services-page-mobile-toggle"
+                        aria-hidden="true"
+                      >
+                        {isExpanded ? '\u2212' : '+'}
+                      </span>
+                    </button>
+
+                    <div className="services-page-card-left">
                       <div className="services-page-card-head">
                         <span className="services-page-icon-wrap">
                           <IconComponent />
@@ -171,7 +274,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 3. Engagement Models */}
+        {/* 3. Interactive Engagement Mode Switcher */}
         <section
           className="services-page-models"
           aria-label="Engagement Models"
@@ -185,19 +288,91 @@ export default function ServicesPage() {
                 Flexible Collaboration Tailored to Your Scope
               </h2>
               <p className="services-page-section-sub">
-                Whether you need a single launch or a long-term engineering and
-                growth partner, we structure delivery around your goals.
+                Choose the collaboration model that fits your stage—from
+                fixed-scope launches to ongoing engineering and growth.
               </p>
             </div>
 
-            <div className="services-page-models-grid">
-              {ENGAGEMENT_MODELS.map((model) => (
-                <article key={model.tag} className="services-page-model-card">
-                  <span className="services-page-model-tag">{model.tag}</span>
-                  <h3 className="services-page-model-title">{model.title}</h3>
-                  <p className="services-page-model-desc">{model.description}</p>
-                </article>
-              ))}
+            <div className="services-engage-shell">
+              <div
+                className="services-engage-tabs"
+                role="tablist"
+                aria-label="Engagement Models"
+              >
+                {ENGAGEMENT_MODELS.map((model) => {
+                  const isActive = activeModelId === model.id;
+                  return (
+                    <button
+                      key={model.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`services-engage-tab${
+                        isActive ? ' is-active' : ''
+                      }`}
+                      onClick={() => setActiveModelId(model.id)}
+                    >
+                      <span className="services-engage-num">{model.num}</span>
+                      <span className="services-engage-tab-text">
+                        <span className="services-engage-tab-tag">
+                          {model.tag}
+                        </span>
+                        <span className="services-engage-tab-title">
+                          {model.title}
+                        </span>
+                      </span>
+                      <span
+                        className="services-engage-tab-arrow"
+                        aria-hidden="true"
+                      >
+                        &rarr;
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {(() => {
+                const currentModel =
+                  ENGAGEMENT_MODELS.find((m) => m.id === activeModelId) ||
+                  ENGAGEMENT_MODELS[0];
+                return (
+                  <article
+                    key={currentModel.id}
+                    className="services-engage-spotlight"
+                    role="tabpanel"
+                  >
+                    <div className="services-engage-spot-top">
+                      <span className="services-engage-spot-pill">
+                        {currentModel.tag}
+                      </span>
+                      <span className="services-engage-spot-num">
+                        {currentModel.num} / 03
+                      </span>
+                    </div>
+
+                    <h3 className="services-engage-spot-title">
+                      {currentModel.title}
+                    </h3>
+                    <p className="services-engage-spot-desc">
+                      {currentModel.description}
+                    </p>
+
+                    <ul className="services-engage-spot-list">
+                      {currentModel.highlights.map((item) => (
+                        <li key={item} className="services-engage-spot-item">
+                          <CheckIcon className="services-engage-spot-check" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link to="/contact" className="services-engage-spot-cta">
+                      Choose {currentModel.tag} &rarr;
+                    </Link>
+                  </article>
+                );
+              })()}
             </div>
           </div>
         </section>

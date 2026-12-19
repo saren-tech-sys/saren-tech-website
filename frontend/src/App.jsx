@@ -13,10 +13,12 @@ export default function App() {
     if (prefersReducedMotion) return undefined;
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.08,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
+      syncTouch: true,
+      syncTouchLerp: 0.085,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.2,
     });
 
     window.__lenis = lenis;

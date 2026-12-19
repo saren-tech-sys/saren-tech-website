@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { CONTACT_EMAIL, SOCIAL_URLS } from '../../utils/constants';
 import './HalftoneWordmarkFooter.css';
 
 const PRESETS = {
@@ -33,8 +34,61 @@ const DEFAULT_COLUMNS = [
     links: [
       { label: "Let's Talk", href: '/contact' },
       { label: 'Client Reviews', href: '#reviews' },
-      { label: 'Login', href: '/login' },
+      { label: 'Instagram', href: SOCIAL_URLS.instagram, external: true },
     ],
+  },
+];
+
+const FOOTER_SOCIALS = [
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    href: SOCIAL_URLS.instagram,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect
+          x="2.5"
+          y="2.5"
+          width="19"
+          height="19"
+          rx="5.5"
+          stroke="currentColor"
+          strokeWidth="1.9"
+        />
+        <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.9" />
+        <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: SOCIAL_URLS.linkedin,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+      </svg>
+    ),
+  },
+  {
+    id: 'x',
+    label: 'X',
+    href: SOCIAL_URLS.x,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.244 2.25H21.552L14.325 10.51L22.827 21.75H16.17L10.956 14.933L4.99 21.75H1.68L9.41 12.915L1.254 2.25H8.08L12.793 8.481L18.244 2.25ZM17.083 19.77H18.916L7.084 4.126H5.117L17.083 19.77Z" />
+      </svg>
+    ),
+  },
+  {
+    id: 'youtube',
+    label: 'YouTube',
+    href: SOCIAL_URLS.youtube,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z" />
+      </svg>
+    ),
   },
 ];
 
@@ -430,6 +484,9 @@ export default function HalftoneWordmarkFooter({
         <div className="hwf-brand">
           <strong>{label}</strong>
           <span>{meta}</span>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="hwf-email">
+            {CONTACT_EMAIL}
+          </a>
         </div>
 
         {columns.map((col) => (
@@ -441,7 +498,13 @@ export default function HalftoneWordmarkFooter({
                   {l.href && l.href.startsWith('/') ? (
                     <Link to={l.href}>{l.label}</Link>
                   ) : (
-                    <a href={l.href || '#'}>{l.label}</a>
+                    <a
+                      href={l.href || '#'}
+                      target={l.external ? '_blank' : undefined}
+                      rel={l.external ? 'noreferrer' : undefined}
+                    >
+                      {l.label}
+                    </a>
                   )}
                 </li>
               ))}
@@ -451,6 +514,22 @@ export default function HalftoneWordmarkFooter({
       </div>
 
       <div className="hwf-rule">
+        <div className="hwf-socials" aria-label="Social Media">
+          {FOOTER_SOCIALS.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              className="hwf-social-link"
+              aria-label={item.label}
+              title={item.label}
+            >
+              {item.icon}
+            </a>
+          ))}
+        </div>
+
         {backToTop ? (
           <button type="button" className="hwf-up" onClick={toTop}>
             Back to top &uarr;

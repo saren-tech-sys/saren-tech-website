@@ -4,8 +4,8 @@ import AboutPage from '../pages/AboutPage';
 import ServicesPage from '../pages/ServicesPage';
 import ProjectsPage from '../pages/ProjectsPage';
 import ContactPage from '../pages/ContactPage';
-import LoginPage from '../pages/LoginPage';
 import NotFoundPage from '../pages/NotFoundPage';
+import WhatsAppFloat from '../components/common/WhatsAppFloat';
 
 export default function AppRoutes() {
   return (
@@ -16,9 +16,9 @@ export default function AppRoutes() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="/login" element={<LoginPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <WhatsAppFloat />
     </BrowserRouter>
   );
 }

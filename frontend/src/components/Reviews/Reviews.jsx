@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CardSwap, { Card } from './CardSwap';
 import { REVIEWS_DATA } from './reviewsData';
 import './Reviews.css';
@@ -6,6 +6,19 @@ import './Reviews.css';
 export default function Reviews() {
   const cardSwapRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 639px)').matches
+      : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   return (
     <section
@@ -26,9 +39,9 @@ export default function Reviews() {
           <path
             d="M0,54 C480,-6 1120,70 1440,26"
             fill="none"
-            stroke="#ffd4bc"
-            strokeWidth="2.2"
-            strokeOpacity="0.65"
+            stroke="#ff5a00"
+            strokeWidth="2"
+            strokeOpacity="0.45"
           />
         </svg>
       </div>
@@ -75,30 +88,38 @@ export default function Reviews() {
             <CardSwap
               ref={cardSwapRef}
               theme="light"
-              width={440}
-              height={300}
-              cardDistance={50}
-              verticalDistance={56}
-              depth={80}
-              skewAmount={5}
-              visibleCards={4}
-              cardRadius={22}
+              width={isMobile ? 286 : 440}
+              height={isMobile ? 236 : 300}
+              cardDistance={isMobile ? 18 : 50}
+              verticalDistance={isMobile ? 22 : 56}
+              depth={isMobile ? 42 : 80}
+              skewAmount={isMobile ? 3 : 5}
+              visibleCards={isMobile ? 3 : 4}
+              cardRadius={isMobile ? 18 : 22}
               delay={2800}
               speed={1}
               bounce={0.35}
-              parallax={0.45}
-              hoverSpread={0.12}
+              parallax={0}
+              hoverSpread={0}
               dim={0.45}
               autoplay
-              pauseOnHover={false}
+              pauseOnHover
               draggable
               onChange={setActiveIndex}
             >
               {REVIEWS_DATA.map((review) => (
                 <Card key={review.id} customClass="saren-review-card">
                   <div className="saren-review-card-inner">
+                    <span className="saren-review-top-bar" aria-hidden="true" />
+                    <span className="saren-review-quote-mark" aria-hidden="true">
+                      &ldquo;
+                    </span>
+
                     <div className="saren-review-card-top">
-                      <span className="saren-review-badge">{review.role}</span>
+                      <span className="saren-review-badge">
+                        <span className="saren-review-badge-dot" aria-hidden="true" />
+                        {review.role}
+                      </span>
                       <span
                         className="saren-review-stars"
                         aria-label={`${review.rating} out of 5 stars`}
@@ -108,17 +129,20 @@ export default function Reviews() {
                     </div>
 
                     <p className="saren-review-quote">
-                      &ldquo;{review.quote}&rdquo;
+                      {review.quote}
                     </p>
 
                     <div className="saren-review-author">
                       <span className="saren-review-avatar" aria-hidden="true">
                         {review.number}
                       </span>
-                      <div>
+                      <div className="saren-review-author-info">
                         <p className="saren-review-name">{review.clientName}</p>
                         <p className="saren-review-meta">Verified Client</p>
                       </div>
+                      <span className="saren-review-verified" aria-hidden="true">
+                        &#10003;
+                      </span>
                     </div>
                   </div>
                 </Card>

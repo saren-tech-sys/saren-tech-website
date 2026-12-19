@@ -93,36 +93,6 @@ export default function Hero() {
           </span>
         </a>
       </div>
-
-      {/* Architectural Stepped Seam & Scroll Bridge into What We Do */}
-      <div className="saren-hero-divider">
-        <svg
-          className="saren-hero-seam"
-          viewBox="0 0 1440 84"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <polygon points="0,84 0,28 520,28 580,70 860,70 920,28 1440,28 1440,84" fill="#1c1f26" />
-          <polyline
-            points="0,28 520,28 580,70 860,70 920,28 1440,28"
-            fill="none"
-            stroke="rgba(255, 90, 0, 0.4)"
-            strokeWidth="2"
-          />
-        </svg>
-
-        <a
-          href="#services"
-          onClick={handleServicesClick}
-          className="saren-hero-scroll-pill"
-        >
-          <span className="saren-scroll-dot" aria-hidden="true" />
-          <span>Explore Services</span>
-          <span className="saren-scroll-arrow" aria-hidden="true">
-            &darr;
-          </span>
-        </a>
-      </div>
     </section>
   );
 }

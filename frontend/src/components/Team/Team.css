@@ -12,14 +12,21 @@
 
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  height: 420vh;
   color: var(--text-primary);
   background-color: var(--bg-base);
 }
 
 .saren-team-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
   width: 100%;
-  padding: 4.5rem 1.5rem 5.5rem;
+  padding: 0 1.25rem 1.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   background-color: #e6ebf2;
   background-image:
     radial-gradient(circle at 86% 18%, rgba(148, 163, 184, 0.1) 0%, transparent 42%),
@@ -32,7 +39,7 @@
 .saren-team-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 1.25rem;
   align-items: center;
   max-width: 1440px;
   margin: 0 auto;
@@ -55,15 +62,15 @@
 .team-photo-stage {
   position: relative;
   width: 100%;
-  max-width: 340px;
-  height: 440px;
-  border-radius: 26px;
+  max-width: 240px;
+  height: 195px;
+  border-radius: 22px;
   overflow: hidden;
   background: var(--bg-card);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 28px 60px -16px rgba(17, 24, 39, 0.14);
+  box-shadow: 0 22px 48px -16px rgba(17, 24, 39, 0.14);
   animation: teamPhotoReveal 520ms var(--team-ease) forwards;
   transition: transform 0.35s var(--team-ease), box-shadow 0.35s var(--team-ease);
 }
@@ -140,7 +147,9 @@
     padding: 0;
     overflow: hidden;
     display: flex;
+    flex-direction: row;
     align-items: center;
+    justify-content: flex-start;
   }
 
   .saren-team-layout {

@@ -6,9 +6,19 @@ import './Portfolio.css';
 
 export default function Portfolio() {
   const [visibleIds, setVisibleIds] = useState(() => new Set());
-  const [activeId, setActiveId] = useState(PROJECTS_DATA[0]?.id || null);
+  const [activeId, setActiveId] = useState(null);
+  const [carGlowBurst, setCarGlowBurst] = useState(false);
+  useEffect(() => {
+    if (!activeId) return undefined;
+    setCarGlowBurst(true);
+    const timer = window.setTimeout(() => setCarGlowBurst(false), 850);
+    return () => window.clearTimeout(timer);
+  }, [activeId]);
   const itemRefs = useRef({});
   const ratiosRef = useRef(new Map());
+  const timelineRef = useRef(null);
+  const lineRef = useRef(null);
+  const carRef = useRef(null);
 
   useEffect(() => {
     const revealObserver = new IntersectionObserver(
@@ -31,47 +41,109 @@ export default function Portfolio() {
       }
     );
 
-    const activeObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const id = entry.target.getAttribute('data-project-id');
-          if (!id) return;
-          ratiosRef.current.set(
-            id,
-            entry.isIntersecting ? entry.intersectionRatio : 0
-          );
-        });
-
-        let bestId = null;
-        let bestRatio = 0;
-
-        ratiosRef.current.forEach((ratio, id) => {
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            bestId = id;
-          }
-        });
-
-        if (bestId && bestRatio > 0) {
-          setActiveId((prev) => (prev === bestId ? prev : bestId));
-        }
-      },
-      {
-        rootMargin: '-28% 0px -38% 0px',
-        threshold: [0, 0.25, 0.5, 0.75, 1],
-      }
-    );
-
     PROJECTS_DATA.forEach((project) => {
       const el = itemRefs.current[project.id];
       if (!el) return;
       revealObserver.observe(el);
-      activeObserver.observe(el);
     });
+
+    let rafId = null;
+    let currentY = 0;
+    let targetY = 0;
+
+    const syncActiveProjectToCar = (carY) => {
+      const lineEl = lineRef.current;
+      const carEl = carRef.current;
+      if (!lineEl || !carEl) return;
+
+      const lineRect = lineEl.getBoundingClientRect();
+      const carCenterY = lineRect.top + carY + carEl.offsetHeight * 0.5;
+
+      let matchedId = null;
+      PROJECTS_DATA.forEach((project) => {
+        const el = itemRefs.current[project.id];
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        if (carCenterY >= r.top - 24 && carCenterY <= r.bottom + 24) {
+          matchedId = project.id;
+        }
+      });
+
+      setActiveId((prev) => (prev === matchedId ? prev : matchedId));
+    };
+
+    const computeTarget = () => {
+      const timelineEl = timelineRef.current;
+      const lineEl = lineRef.current;
+      const carEl = carRef.current;
+      if (!timelineEl || !lineEl || !carEl) return;
+
+      const timelineRect = timelineEl.getBoundingClientRect();
+      const lineRect = lineEl.getBoundingClientRect();
+      const isDesktop = window.innerWidth >= 768;
+      const headingEl = timelineEl
+        .closest('.saren-portfolio-container')
+        ?.querySelector('.saren-portfolio-heading');
+      const headingRect = headingEl?.getBoundingClientRect();
+
+      const startOffset =
+        isDesktop && headingRect
+          ? Math.max(6, headingRect.bottom - lineRect.top + 6)
+          : 6;
+      const endOffset = Math.max(
+        startOffset,
+        lineEl.offsetHeight - carEl.offsetHeight
+      );
+
+      const triggerY = window.innerHeight * 0.55;
+      const raw = (triggerY - timelineRect.top) / Math.max(1, timelineRect.height);
+      const progress = Math.min(1, Math.max(0, raw));
+      targetY = startOffset + progress * (endOffset - startOffset);
+    };
+
+    const tick = () => {
+      const carEl = carRef.current;
+      if (!carEl) {
+        rafId = null;
+        return;
+      }
+
+      computeTarget();
+      const diff = targetY - currentY;
+      if (Math.abs(diff) < 0.25) {
+        currentY = targetY;
+        carEl.style.transform = `translate(-50%, ${currentY.toFixed(2)}px)`;
+        syncActiveProjectToCar(currentY);
+        rafId = null;
+        return;
+      }
+
+      currentY += diff * 0.18;
+      carEl.style.transform = `translate(-50%, ${currentY.toFixed(2)}px)`;
+      syncActiveProjectToCar(currentY);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    computeTarget();
+    currentY = targetY;
+    if (carRef.current) {
+      carRef.current.style.transform = `translate(-50%, ${currentY.toFixed(2)}px)`;
+    }
+    syncActiveProjectToCar(currentY);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
 
     return () => {
       revealObserver.disconnect();
-      activeObserver.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -86,8 +158,64 @@ export default function Portfolio() {
           <h2 className="saren-portfolio-heading">Latest Works</h2>
         </div>
 
-        <div className="saren-timeline">
-          <div className="saren-timeline-line" aria-hidden="true" />
+        <div ref={timelineRef} className="saren-timeline">
+          <div ref={lineRef} className="saren-timeline-line" aria-hidden="true">
+            <div
+              ref={carRef}
+              className={`saren-timeline-car${carGlowBurst ? ' is-glowing' : ''}`}
+            >
+              <svg viewBox="0 0 32 46" fill="none">
+                {/* Headlight Beams */}
+                <path
+                  className="car-beam"
+                  d="M8 38 L4 46 L13 46 L11 38 Z"
+                  fill="rgba(0, 229, 255, 0.28)"
+                />
+                <path
+                  className="car-beam"
+                  d="M21 38 L19 46 L28 46 L24 38 Z"
+                  fill="rgba(0, 229, 255, 0.28)"
+                />
+                {/* 4 Stealth Robotic Wheels */}
+                <rect x="1.5" y="8" width="4.5" height="9" rx="1.5" fill="#050608" stroke="#475569" strokeWidth="1" />
+                <rect x="26" y="8" width="4.5" height="9" rx="1.5" fill="#050608" stroke="#475569" strokeWidth="1" />
+                <rect x="1.5" y="24" width="4.5" height="9" rx="1.5" fill="#050608" stroke="#475569" strokeWidth="1" />
+                <rect x="26" y="24" width="4.5" height="9" rx="1.5" fill="#050608" stroke="#475569" strokeWidth="1" />
+                {/* Matte Obsidian Chassis */}
+                <rect
+                  x="6"
+                  y="4"
+                  width="20"
+                  height="34"
+                  rx="6"
+                  fill="#090a0d"
+                  stroke="#334155"
+                  strokeWidth="1.5"
+                />
+                {/* Armored Hood Accent */}
+                <path
+                  d="M10 8 H22 L20 15 H12 Z"
+                  fill="#161922"
+                />
+                {/* Cyan Sensor Canopy */}
+                <rect
+                  x="9"
+                  y="17"
+                  width="14"
+                  height="10"
+                  rx="3"
+                  fill="#0b1220"
+                  stroke="#00e5ff"
+                  strokeWidth="1.3"
+                />
+                {/* Blinking Orange Indicator Core */}
+                <circle className="car-indicator" cx="16" cy="11.5" r="2.6" fill="#ff5a00" />
+                {/* Twin Blinking Headlights */}
+                <rect className="car-headlight" x="8" y="35.5" width="4.5" height="2.2" rx="1" fill="#00e5ff" />
+                <rect className="car-headlight" x="19.5" y="35.5" width="4.5" height="2.2" rx="1" fill="#00e5ff" />
+              </svg>
+            </div>
+          </div>
 
           <div className="saren-timeline-items">
             {PROJECTS_DATA.map((project, index) => (

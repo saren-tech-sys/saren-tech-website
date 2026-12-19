@@ -141,12 +141,16 @@ export default function Laptop3D() {
     const updateCameraForAspect = (w, h) => {
       const aspect = w / Math.max(1, h);
       camera.aspect = aspect;
-      if (aspect < 1.15) {
-        camera.position.set(0.14, 2.55, 6.95);
+      if (aspect < 0.95) {
+        camera.position.set(0.08, 2.85, 8.6);
+        camera.lookAt(0, 0.46, 0);
+      } else if (aspect < 1.25) {
+        camera.position.set(0.12, 2.55, 7.45);
+        camera.lookAt(0, 0.48, 0);
       } else {
         camera.position.set(0.18, 2.25, 5.85);
+        camera.lookAt(0, 0.54, 0);
       }
-      camera.lookAt(0, 0.54, 0);
       camera.updateProjectionMatrix();
     };
     updateCameraForAspect(width, height);
