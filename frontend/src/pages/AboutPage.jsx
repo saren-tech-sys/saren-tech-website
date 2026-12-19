@@ -35,7 +35,7 @@ const DISCIPLINES = [
 ];
 
 export default function AboutPage() {
-  const [activeTab, setActiveTab] = useState(MANIFESTO_TABS[0].id);
+  const [activeMemberIdx, setActiveMemberIdx] = useState(0);
   const { hash } = useLocation();
 
   useEffect(() => {
@@ -58,18 +58,15 @@ export default function AboutPage() {
     }
   }, [hash]);
 
-  const currentManifesto =
-    MANIFESTO_TABS.find((t) => t.id === activeTab) || MANIFESTO_TABS[0];
-
   return (
     <div className="about-editorial-page">
       <Navbar />
 
       <main>
-        {/* 1. Light Editorial Masthead */}
+        {/* 1. Illustrated Editorial Masthead */}
         <section className="about-masthead" aria-label="About SAREN TECH">
-          <div className="about-wrap about-masthead-grid">
-            <div>
+          <div className="about-wrap">
+            <div className="about-masthead-left">
               <div className="about-masthead-meta">
                 <span className="about-meta-kicker">ABOUT US</span>
                 <span className="about-meta-tagline">BUILD. CREATE. GROW.</span>
@@ -81,10 +78,6 @@ export default function AboutPage() {
                 </span>
                 .
               </h1>
-            </div>
-
-            <div className="about-masthead-card">
-              <span className="about-card-eyebrow">WHO WE ARE</span>
               <p className="about-masthead-lead">
                 SAREN TECH is a software development and digital solutions
                 company partnering with startups and growing businesses to
@@ -122,12 +115,19 @@ export default function AboutPage() {
           aria-label="Who We Are"
         >
           <div className="about-wrap">
+            <div className="about-section-intro">
+              <span className="about-meta-kicker">OUR APPROACH</span>
+              <h2 className="about-section-title">
+                Engineering Precision Meets Creative Clarity
+              </h2>
+            </div>
+
             <div className="about-bento-grid">
               <article className="about-bento-tile about-bento-tile--dark">
                 <span className="about-tile-kicker">OUR IDENTITY</span>
-                <h2 className="about-tile-heading">
+                <h3 className="about-tile-heading">
                   One Focused Studio. Full-Stack Execution.
-                </h2>
+                </h3>
                 <p className="about-tile-copy">
                   Instead of juggling separate freelancers for UI design,
                   backend APIs, video production, and SEO, SAREN TECH brings
@@ -136,7 +136,7 @@ export default function AboutPage() {
                 </p>
               </article>
 
-              <article className="about-bento-tile about-bento-tile--orange">
+              <article className="about-bento-tile about-bento-tile--accent">
                 <span className="about-tile-kicker">MANIFESTO</span>
                 <p className="about-tile-quote">
                   &ldquo;Think Bigger. Build Smarter. Grow Faster.&rdquo;
@@ -172,40 +172,39 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 4. Interactive Manifesto Switcher */}
+        {/* 4. Three-Column Editorial Philosophy Pillars */}
         <section
           className="about-manifesto-section"
           aria-label="Our Philosophy"
         >
-          <div className="about-wrap about-manifesto-grid">
-            <div className="about-manifesto-nav">
-              <p className="about-manifesto-eyebrow">HOW WE THINK</p>
-              <div className="about-manifesto-tabs" role="tablist">
-                {MANIFESTO_TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === tab.id}
-                    className={`about-manifesto-tab ${
-                      activeTab === tab.id ? 'is-active' : ''
-                    }`}
-                    onClick={() => setActiveTab(tab.id)}
-                  >
-                    <span>{tab.label}</span>
-                    <span className="about-tab-arrow" aria-hidden="true">
-                      &rarr;
-                    </span>
-                  </button>
-                ))}
-              </div>
+          <div className="about-wrap">
+            <div className="about-section-intro">
+              <span className="about-meta-kicker">HOW WE THINK</span>
+              <h2 className="about-section-title">
+                Principles Guiding Every Product We Ship
+              </h2>
             </div>
 
-            <div className="about-manifesto-panel" role="tabpanel">
-              <h2 className="about-manifesto-heading">
-                {currentManifesto.heading}
-              </h2>
-              <p className="about-manifesto-body">{currentManifesto.body}</p>
+            <div className="about-principles-row">
+              {MANIFESTO_TABS.map((pillar) => {
+                const [num, title] = pillar.label.split(' / ');
+                return (
+                  <article key={pillar.id} className="about-principle-col">
+                    <div className="about-principle-top">
+                      <span className="about-principle-num">{num}</span>
+                      <span className="about-principle-tag">{title}</span>
+                    </div>
+                    <h3 className="about-principle-heading">
+                      {pillar.heading}
+                    </h3>
+                    <p className="about-principle-body">{pillar.body}</p>
+                    <span
+                      className="about-principle-bar"
+                      aria-hidden="true"
+                    />
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -229,27 +228,132 @@ export default function AboutPage() {
               </Link>
             </div>
 
-            <div className="about-roster-grid">
-              {TEAM_DATA.map((member) => (
-                <article key={member.id} className="about-roster-card">
-                  <div className="about-roster-top">
-                    <span className="about-roster-num">{member.number}</span>
-                    <span className="about-roster-initials">
-                      {member.initials}
-                    </span>
-                  </div>
-                  <h3 className="about-roster-name">{member.name}</h3>
-                  <p className="about-roster-role">{member.designation}</p>
-                  <p className="about-roster-bio">{member.description}</p>
-                  <div className="about-roster-skills">
-                    {member.skills.slice(0, 3).map((skill) => (
-                      <span key={skill} className="about-roster-skill">
-                        {skill}
+            <div className="about-directory-shell">
+              {/* Left: Interactive Studio Roster Rows */}
+              <div
+                className="about-directory-list"
+                role="tablist"
+                aria-label="Team Members"
+              >
+                {TEAM_DATA.map((member, index) => {
+                  const isActive = activeMemberIdx === index;
+                  return (
+                    <button
+                      key={member.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`about-directory-row${
+                        isActive ? ' is-active' : ''
+                      }`}
+                      onMouseEnter={() => setActiveMemberIdx(index)}
+                      onClick={() => setActiveMemberIdx(index)}
+                    >
+                      <span className="about-dir-num">{member.number}</span>
+                      {member.image ? (
+                        <img
+                          src={member.image}
+                          alt=""
+                          className="about-dir-thumb"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <span className="about-dir-thumb-fallback" aria-hidden="true">
+                          {member.initials}
+                        </span>
+                      )}
+                      <span className="about-dir-main">
+                        <span className="about-dir-name">{member.name}</span>
+                        <span className="about-dir-role">
+                          {member.designation}
+                        </span>
                       </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
+                      <span className="about-dir-arrow" aria-hidden="true">
+                        &rarr;
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Right: Active Team Member Spotlight */}
+              {(() => {
+                const activeMember =
+                  TEAM_DATA[activeMemberIdx] || TEAM_DATA[0];
+                return (
+                  <article
+                    className="about-directory-spotlight"
+                    role="tabpanel"
+                  >
+                    <div key={activeMember.id} className="about-spot-inner">
+                      <div className="about-spot-photo-stage">
+                        {activeMember.image ? (
+                          <img
+                            src={activeMember.image}
+                            alt={activeMember.name}
+                            className="about-spot-photo"
+                          />
+                        ) : (
+                          <div className="about-spot-photo-placeholder">
+                            <span className="about-spot-photo-initials">
+                              {activeMember.initials}
+                            </span>
+                            <span className="about-spot-photo-hint">
+                              Team Member Photo
+                            </span>
+                          </div>
+                        )}
+                        <span className="about-spot-num-badge">
+                          {activeMember.number} /{' '}
+                          {String(TEAM_DATA.length).padStart(2, '0')}
+                        </span>
+                      </div>
+
+                      <div className="about-spot-header">
+                        <h3 className="about-spot-name">{activeMember.name}</h3>
+                        <p className="about-spot-role">
+                          {activeMember.designation}
+                        </p>
+                      </div>
+
+                      <p className="about-spot-bio">{activeMember.description}</p>
+
+                      <div className="about-spot-skills-wrap">
+                        <span className="about-spot-skills-label">
+                          CORE EXPERTISE
+                        </span>
+                        <div className="about-spot-skills">
+                          {activeMember.skills.map((skill) => (
+                            <span key={skill} className="about-spot-skill">
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })()}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Minimal Closing Strip */}
+        <section className="about-closing-strip" aria-label="Work With Us">
+          <div className="about-wrap about-closing-inner">
+            <div>
+              <span className="about-meta-kicker">READY TO START?</span>
+              <h2 className="about-closing-title">
+                Let&apos;s Turn Your Vision Into a Digital Product.
+              </h2>
+            </div>
+            <div className="about-closing-actions">
+              <Link to="/contact" className="about-pill-btn">
+                Start a Project &rarr;
+              </Link>
+              <Link to="/services" className="about-text-link">
+                Explore Services
+              </Link>
             </div>
           </div>
         </section>

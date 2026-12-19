@@ -1,16 +1,16 @@
 .saren-portfolio-section {
   position: relative;
   overflow-x: hidden;
-  background: linear-gradient(180deg, #3a404c 0%, #4b5262 100%);
-  border-top: 2px solid rgba(255, 255, 255, 0.85);
-  color: var(--color-white);
+  background: #ffffff;
+  border-top: 2px solid #178ca4;
+  color: #111215;
   padding: 0 1.5rem 8rem;
 }
 
 .saren-portfolio-container {
   position: relative;
   z-index: 1;
-  max-width: var(--max-width);
+  max-width: 1360px;
   margin: 0 auto;
 }
 
@@ -26,15 +26,15 @@
 .saren-portfolio-heading {
   display: inline-block;
   padding: 0.65rem 2rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #178ca4;
   border-top: none;
   border-radius: 0 0 8px 8px;
-  background-color: #3a404c;
+  background-color: #ffffff;
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--color-white);
+  color: #178ca4;
 }
 
 /* Vertical Timeline */
@@ -49,7 +49,7 @@
   bottom: 0;
   left: 6px;
   width: 1.5px;
-  background-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(23, 140, 164, 0.45);
 }
 
 .saren-timeline-car {

@@ -19,7 +19,7 @@
     radial-gradient(rgba(17, 18, 21, 0.05) 1px, transparent 1px);
   background-size: 100% 100%, 28px 28px;
   padding: 3.25rem 1.25rem 2.5rem;
-  border-bottom: 1px solid rgba(17, 18, 21, 0.08);
+  border-bottom: 2px solid #178ca4;
 }
 
 .projects-page-header-split {
@@ -110,13 +110,17 @@
 .projects-page-timeline-band {
   position: relative;
   overflow-x: hidden;
-  background: linear-gradient(180deg, #3a404c 0%, #4b5262 100%);
-  color: var(--color-white);
+  background: #ffffff;
+  color: #111215;
   padding: 4.5rem 1.5rem 5.5rem;
 }
 
+.projects-page-timeline-band .projects-page-container {
+  max-width: 1360px;
+}
+
 .projects-page-timeline .saren-timeline-line {
-  top: 0;
+  top: -4.5rem;
 }
 
 /* 3. Bottom CTA Band */
@@ -215,6 +219,10 @@
   .projects-page-cta {
     padding: 5.5rem 2rem 6.5rem;
   }
+
+  .projects-page-timeline .saren-timeline-line {
+    top: -5.5rem;
+  }
 }
 
 /* Mobile View Refinements (< 768px) */
@@ -253,6 +261,10 @@
 
   .projects-page-timeline-band {
     padding: 3rem 1.15rem 3.75rem;
+  }
+
+  .projects-page-timeline .saren-timeline-line {
+    top: -3rem;
   }
 
   .projects-page-timeline .saren-timeline-items {

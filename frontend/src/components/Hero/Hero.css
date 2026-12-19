@@ -2,10 +2,7 @@
   position: relative;
   width: 100%;
   min-height: calc(100vh - 4.5rem);
-  background-color: #111215;
-  background-image: radial-gradient(circle at 72% 48%,
-      rgba(255, 90, 0, 0.08) 0%,
-      transparent 52%);
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -48,7 +45,7 @@
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: 0.03em;
-  color: #ffffff;
+  color: #111215;
 }
 
 .saren-hero-accent {
@@ -60,7 +57,7 @@
   max-width: 31rem;
   font-size: clamp(0.98rem, 1.15vw, 1.1rem);
   line-height: 1.7;
-  color: #b5b5b5;
+  color: #475569;
 }
 
 .saren-hero-actions {
@@ -99,19 +96,19 @@
 }
 
 .saren-hero-btn-secondary {
-  background-color: transparent;
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #ffffff;
+  background-color: #ffffff;
+  border-color: rgba(17, 18, 21, 0.22);
+  color: #111215;
 }
 
 .saren-hero-btn-secondary:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #000000;
+  background-color: #111215;
+  border-color: #111215;
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
-/* Right Column: 3D Laptop */
+/* Right Column: Hero Banner Image */
 .saren-hero-visual {
   width: 100%;
   display: flex;
@@ -119,15 +116,44 @@
   justify-content: center;
 }
 
-/* Desktop Split: 45% Left Text / 55% Right Laptop */
+.saren-hero-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  object-fit: cover;
+  object-position: 82% center;
+  border-radius: 18px;
+}
+
+/* Desktop Split: 45% Left Text / Right Full-Height Wave Artwork */
 @media (min-width: 960px) {
   .saren-hero {
     padding: 6rem 2.5rem clamp(5rem, 8vw, 7rem);
   }
 
   .saren-hero-container {
-    grid-template-columns: 45% 55%;
+    grid-template-columns: 46% 54%;
     gap: 1.5rem;
+  }
+
+  .saren-hero-visual {
+    position: static;
+  }
+
+  .saren-hero-banner-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 68%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: right center;
+    border-radius: 0;
+    pointer-events: none;
+    z-index: 1;
   }
 }
 
@@ -200,7 +226,7 @@
 @media (max-width: 767px) {
   .saren-hero {
     min-height: auto;
-    padding: 2.5rem 1.25rem 5.25rem;
+    padding: 2.5rem 1.25rem 6rem;
   }
 
   .saren-hero-container {
@@ -230,9 +256,26 @@
     font-size: 0.88rem;
   }
 
+  .saren-hero-divider {
+    height: 28px;
+    background-color: #1c1f26;
+    border-top: 1.5px solid rgba(255, 90, 0, 0.4);
+  }
+
+  .saren-hero-seam {
+    display: none;
+  }
+
   .saren-hero-scroll-pill {
-    bottom: 12px;
-    padding: 0.4rem 0.9rem;
-    font-size: 0.68rem;
+    top: 0;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    padding: 0.48rem 1.05rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .saren-hero-scroll-pill:hover {
+    transform: translate(-50%, calc(-50% - 2px));
   }
 }

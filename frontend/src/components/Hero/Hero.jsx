@@ -1,8 +1,6 @@
-import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
+import heroBannerImg from '../../assets/hero-banner.png';
 import './Hero.css';
-
-const Laptop3D = lazy(() => import('./Laptop3D'));
 
 export default function Hero() {
   const handleExploreClick = (e) => {
@@ -60,11 +58,13 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN (55%): Realistic 3D Opening Laptop */}
+        {/* RIGHT COLUMN (55%): Hero Banner Visual */}
         <div className="saren-hero-visual">
-          <Suspense fallback={null}>
-            <Laptop3D />
-          </Suspense>
+          <img
+            src={heroBannerImg}
+            alt="SAREN TECH team partnership illustration"
+            className="saren-hero-banner-img"
+          />
         </div>
       </div>
 

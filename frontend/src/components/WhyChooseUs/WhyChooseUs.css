@@ -2,12 +2,11 @@
   position: relative;
   background-color: #eef2f7;
   background-image:
-    radial-gradient(circle at 80% 18%, rgba(255, 90, 0, 0.06) 0%, transparent 42%),
     radial-gradient(circle at 18% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 44%),
     linear-gradient(180deg, #eef2f7 0%, #f5f7fb 55%, #dde3ec 100%),
     linear-gradient(to right, rgba(17, 18, 21, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(17, 18, 21, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
   color: #111215;
   padding: 5.5rem 1.5rem 6.5rem;
   overflow: hidden;

@@ -42,35 +42,35 @@
 
 .timeline-laptop-mockup {
   width: 100%;
-  max-width: 440px;
+  max-width: 470px;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .timeline-laptop-lid {
-  padding: 0.65rem 0.65rem 0.55rem;
-  border-radius: 14px 14px 4px 4px;
-  background: linear-gradient(145deg, #2b2b2b 0%, #141414 100%);
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.16);
+  padding: 0.45rem 0.5rem 0;
+  border-radius: 13px 13px 0 0;
+  background: #0a0a0c;
+  border: 1.5px solid #2c2c30;
+  border-bottom: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .timeline-laptop-camera {
   display: block;
-  width: 5px;
-  height: 5px;
-  margin: 0 auto 0.4rem;
+  width: 3.5px;
+  height: 3.5px;
+  margin: 0 auto 0.3rem;
   border-radius: 50%;
-  background-color: #3d3d3d;
+  background-color: #3a3a40;
 }
 
 .timeline-laptop-screen {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 6px;
-  background-color: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  background-color: #08080a;
 }
 
 .timeline-laptop-img {
@@ -81,14 +81,57 @@
   object-position: center;
 }
 
+.timeline-laptop-brand {
+  display: block;
+  text-align: center;
+  padding: 0.22rem 0 0.24rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-size: 0.46rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #7c7c84;
+  line-height: 1;
+  user-select: none;
+}
+
 .timeline-laptop-base {
   position: relative;
-  width: 106%;
+  width: 112%;
   height: 10px;
-  margin-left: -3%;
-  border-radius: 2px 2px 10px 10px;
-  background: linear-gradient(180deg, #525252 0%, #262626 60%, #171717 100%);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  margin-left: -6%;
+  border-radius: 2px 2px 8px 8px;
+  background: linear-gradient(
+    90deg,
+    #525258 0%,
+    #96969e 6%,
+    #b6b6be 14%,
+    #7e7e86 50%,
+    #b6b6be 86%,
+    #96969e 94%,
+    #525258 100%
+  );
+  border-top: 1px solid #d4d4dc;
+  border-bottom: 1.5px solid #2b2b30;
+  box-shadow: 0 12px 18px -6px rgba(0, 0, 0, 0.42);
+}
+
+.timeline-laptop-base::before,
+.timeline-laptop-base::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  width: 24px;
+  height: 2.5px;
+  border-radius: 0 0 4px 4px;
+  background: #18181b;
+}
+
+.timeline-laptop-base::before {
+  left: 6%;
+}
+
+.timeline-laptop-base::after {
+  right: 6%;
 }
 
 .timeline-laptop-notch {
@@ -96,10 +139,10 @@
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 44px;
-  height: 4px;
+  width: 58px;
+  height: 3.5px;
   border-radius: 0 0 4px 4px;
-  background-color: #1f1f1f;
+  background: linear-gradient(180deg, #3c3c42 0%, #585860 100%);
 }
 
 /* Desktop Hover Enlargement (disabled on touch/mobile) */
@@ -133,21 +176,21 @@
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--color-white);
+  color: #f37f60;
 }
 
 .timeline-project-category {
   margin-top: 0.25rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: #f37f60;
 }
 
 .timeline-project-desc {
   margin-top: 1rem;
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #e2e6ee;
+  color: #334155;
   max-width: 34rem;
 }
 
@@ -161,16 +204,26 @@
 .timeline-tech-tag {
   padding: 0.35rem 0.9rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
   font-size: 0.78rem;
   font-weight: 500;
-  color: #f4f6f9;
+  color: #334155;
   transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .timeline-row.is-active .timeline-tech-tag {
-  border-color: rgba(255, 90, 0, 0.5);
+  border-color: rgba(255, 90, 0, 0.55);
+}
+
+.timeline-row:nth-child(3n + 2) .timeline-project-title,
+.timeline-row:nth-child(3n + 2) .timeline-project-category {
+  color: #6f4e9b;
+}
+
+.timeline-row:nth-child(3n + 3) .timeline-project-title,
+.timeline-row:nth-child(3n + 3) .timeline-project-category {
+  color: #178ca4;
 }
 
 .timeline-view-link {
@@ -180,22 +233,22 @@
   gap: 0.4rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--color-primary);
-  border-bottom: 1.5px solid var(--color-primary);
+  color: #178ca4;
+  border-bottom: 1.5px solid #178ca4;
   padding-bottom: 0.15rem;
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .timeline-view-link:hover {
-  color: var(--color-white);
-  border-bottom-color: var(--color-white);
+  color: #111215;
+  border-bottom-color: #111215;
 }
 
 /* Tablet & Desktop: Center Vertical Timeline & Alternating Left/Right Rows */
 @media (min-width: 768px) {
   .timeline-row {
     grid-template-columns: 1fr 1fr;
-    gap: 5.5rem;
+    gap: 12rem;
     align-items: center;
     padding-left: 0;
   }
@@ -207,16 +260,43 @@
     justify-content: center;
   }
 
+  .timeline-node {
+    display: block;
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2.5px solid #f37f60;
+    z-index: 4;
+  }
+
   .timeline-connector {
     display: block;
     position: absolute;
     top: 50%;
-    width: 3rem;
+    width: 9rem;
     height: 1.5px;
-    background-color: rgba(255, 90, 0, 0.45);
+    background-color: rgba(243, 127, 96, 0.65);
     transform: translateY(-50%);
     right: 50%;
     z-index: 1;
+  }
+
+  .timeline-row:nth-child(3n + 2) .timeline-node {
+    border-color: #6f4e9b;
+  }
+
+  .timeline-row:nth-child(3n + 2) .timeline-connector {
+    background-color: rgba(111, 78, 155, 0.65);
+  }
+
+  .timeline-row:nth-child(3n + 3) .timeline-node {
+    border-color: #178ca4;
+  }
+
+  .timeline-row:nth-child(3n + 3) .timeline-connector {
+    background-color: rgba(23, 140, 164, 0.65);
   }
 
   .timeline-row.is-reversed .timeline-connector {
@@ -229,6 +309,7 @@
     grid-row: 1;
     display: flex;
     justify-content: flex-end;
+    padding-right: 2.5rem;
   }
 
   .timeline-info-col {
@@ -246,6 +327,8 @@
     grid-column: 2;
     grid-row: 1;
     justify-content: flex-start;
+    padding-right: 0;
+    padding-left: 2.5rem;
   }
 
   .timeline-project-title {
