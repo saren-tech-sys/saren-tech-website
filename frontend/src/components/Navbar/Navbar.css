@@ -79,12 +79,14 @@
 }
 
 .saren-nav-link:hover,
-.saren-nav-link.active {
+.saren-nav-link.active,
+.saren-nav-link.is-open {
   color: var(--color-primary);
 }
 
 .saren-nav-link:hover::after,
-.saren-nav-link.active::after {
+.saren-nav-link.active::after,
+.saren-nav-link.is-open::after {
   width: 100%;
 }
 
@@ -166,6 +168,11 @@
 
 .saren-hamburger.is-open .saren-hamburger-line:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Desktop About Hover Mega-Dropdown */
+.saren-about-dropdown {
+  display: none;
 }
 
 /* Mobile Glassmorphism Drawer */
@@ -264,5 +271,80 @@
   .saren-hamburger,
   .saren-mobile-drawer {
     display: none;
+  }
+
+  .saren-about-dropdown {
+    position: relative;
+    display: block;
+    max-width: var(--max-width);
+    margin: 0.625rem auto 0;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    border-radius: 24px;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.24s ease;
+  }
+
+  /* Invisible hover bridge across the gap between navbar pill and dropdown */
+  .saren-about-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+  }
+
+  .saren-about-dropdown.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .saren-about-dropdown-inner {
+    padding: 2.25rem 3rem 2.75rem;
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(180px, 260px);
+    gap: 4rem;
+  }
+
+  .saren-about-heading {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 1.25rem;
+  }
+
+  .saren-about-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .saren-about-item-link {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #222222;
+    transition:
+      color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .saren-about-item-link:hover {
+    color: var(--color-primary);
+    transform: translateX(4px);
   }
 }
