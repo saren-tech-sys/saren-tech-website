@@ -1,37 +1,45 @@
 .saren-team-section {
-  --bg-base: #f7f5f2;
-  --bg-card: rgba(255, 255, 255, 0.78);
-  --text-primary: #1a1c20;
-  --text-secondary: #5c6270;
-  --accent-orange: #ff6a00;
-  --accent-amber: #ffb000;
-  --border-subtle: rgba(26, 28, 32, 0.08);
-  --shadow-soft: 0 24px 50px -12px rgba(26, 28, 32, 0.08),
-    0 4px 16px -4px rgba(255, 106, 0, 0.06);
+  --bg-base: #e6ebf2;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --text-primary: #111215;
+  --text-secondary: #434a57;
+  --accent-orange: #ff5a00;
+  --accent-amber: #ff8a3d;
+  --border-subtle: rgba(17, 18, 21, 0.12);
+  --shadow-soft: 0 28px 60px -16px rgba(17, 24, 39, 0.14),
+    0 8px 24px -6px rgba(255, 90, 0, 0.08);
   --team-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  padding: 4.5rem 1.5rem 5.5rem;
+  height: 420vh;
   color: var(--text-primary);
   background-color: var(--bg-base);
-  background-image:
-    radial-gradient(circle at 12% 20%, rgba(255, 106, 0, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 88% 80%, rgba(255, 176, 0, 0.1) 0%, transparent 42%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9) 0%, transparent 65%),
-    radial-gradient(rgba(26, 28, 32, 0.07) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
 }
 
 .saren-team-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
   width: 100%;
+  padding: 0 1.25rem 1.5rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: #e6ebf2;
+  background-image:
+    radial-gradient(circle at 86% 18%, rgba(148, 163, 184, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 52% 48%, rgba(255, 255, 255, 0.78) 0%, transparent 65%),
+    linear-gradient(180deg, #dde3ec 0%, #e7ecf3 52%, #edf1f5 100%),
+    radial-gradient(rgba(17, 18, 21, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 30px 30px;
 }
 
 .saren-team-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: 1.25rem;
   align-items: center;
   max-width: 1440px;
   margin: 0 auto;
@@ -54,33 +62,22 @@
 .team-photo-stage {
   position: relative;
   width: 100%;
-  max-width: 340px;
-  height: 440px;
-  border-radius: 28px;
+  max-width: 240px;
+  height: 195px;
+  border-radius: 22px;
   overflow: hidden;
   background: var(--bg-card);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 22px 48px -16px rgba(17, 24, 39, 0.14);
   animation: teamPhotoReveal 520ms var(--team-ease) forwards;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.team-photo-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(145deg, rgba(255, 106, 0, 0.06) 0%, transparent 55%);
-  pointer-events: none;
-  z-index: 1;
+  transition: transform 0.35s var(--team-ease), box-shadow 0.35s var(--team-ease);
 }
 
 .team-photo-stage:hover {
   transform: translateY(-6px);
-  box-shadow:
-    0 32px 60px -15px rgba(26, 28, 32, 0.12),
-    0 8px 24px -6px rgba(255, 106, 0, 0.14);
+  box-shadow: 0 34px 64px -16px rgba(17, 24, 39, 0.2);
 }
 
 .team-photo-img {
@@ -147,9 +144,12 @@
     position: sticky;
     top: 0;
     height: 100vh;
+    padding: 0;
     overflow: hidden;
     display: flex;
+    flex-direction: row;
     align-items: center;
+    justify-content: flex-start;
   }
 
   .saren-team-layout {

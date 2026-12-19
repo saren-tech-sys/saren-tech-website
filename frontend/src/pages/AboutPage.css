@@ -1,385 +1,697 @@
-.saren-about-page {
+.about-editorial-page {
+  width: 100%;
   min-height: 100vh;
-  background-color: var(--color-white);
-  color: var(--color-black);
+  background-color: #faf8f5;
+  color: #111215;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.saren-about-main {
-  width: 100%;
-}
-
-.about-container {
-  max-width: var(--max-width);
+.about-wrap {
+  max-width: 1200px;
   margin: 0 auto;
-  width: 100%;
 }
 
-.about-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-}
-
-.about-accent {
-  color: var(--color-primary);
-}
-
-/* Scroll Reveal */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-}
-
-[data-reveal].is-revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Hero Section (Warm surface matching Team & Navbar glass pill) */
-.about-hero {
-  position: relative;
-  padding: 8.5rem 1.5rem 5rem;
-  background-color: #f7f5f2;
+/* 1. Light Editorial Masthead */
+.about-masthead {
+  padding: 3.75rem 1.25rem 3.5rem;
+  background-color: #faf8f5;
   background-image:
-    radial-gradient(circle at 14% 22%, rgba(255, 90, 0, 0.08) 0%, transparent 42%),
-    radial-gradient(circle at 86% 78%, rgba(255, 176, 0, 0.08) 0%, transparent 44%),
-    radial-gradient(rgba(26, 28, 32, 0.065) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    radial-gradient(circle at 86% 18%, rgba(255, 90, 0, 0.08) 0%, transparent 40%),
+    radial-gradient(rgba(17, 18, 21, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
 }
 
-.about-hero-title {
-  margin-top: 0.85rem;
-  max-width: 48rem;
-  font-size: 2.25rem;
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--color-black);
+.about-masthead-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: end;
 }
 
-.about-hero-lead {
-  margin-top: 1.25rem;
-  max-width: 40rem;
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: #525252;
-}
-
-.about-hero-actions {
-  margin-top: 2rem;
+.about-masthead-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.875rem;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
 }
 
-.about-btn {
+.about-meta-kicker {
+  position: relative;
+  display: inline-block;
+  padding-left: 0.85rem;
+  color: var(--color-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.about-meta-kicker::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 1.1em;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+}
+
+.about-meta-tagline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #64748b;
+}
+
+.about-masthead-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #111215;
+  max-width: 22ch;
+}
+
+.about-masthead-orange {
+  color: var(--color-primary);
+}
+
+.about-masthead-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 18, 21, 0.09);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 22px;
+  padding: 1.75rem;
+  box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.1);
+}
+
+.about-card-eyebrow {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.about-masthead-lead {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #434a57;
+}
+
+.about-masthead-links {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.about-pill-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 0.5rem;
-  padding: 0.78rem 1.75rem;
-  border-radius: 9999px;
-  font-size: 0.9rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  background-color: #111215;
+  color: #ffffff;
+  font-size: 0.92rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  border: 1.5px solid transparent;
   transition:
     background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast),
-    transform var(--transition-fast);
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
-.about-btn-primary {
+.about-pill-btn:hover {
   background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
-}
-
-.about-btn-primary:hover {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
   transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(255, 90, 0, 0.25);
 }
 
-.about-btn-secondary {
-  background-color: var(--color-white);
-  border-color: rgba(0, 0, 0, 0.16);
-  color: var(--color-black);
+.about-text-link {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #111215;
+  border-bottom: 1.5px solid rgba(17, 18, 21, 0.28);
+  padding-bottom: 0.2rem;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.about-btn-secondary:hover {
-  border-color: var(--color-primary);
+.about-text-link:hover {
   color: var(--color-primary);
-  transform: translateY(-2px);
+  border-bottom-color: var(--color-primary);
 }
 
-/* Pillars Section (Crisp white matching Services cards) */
-.about-pillars-section {
-  background-color: var(--color-white);
-  padding: 5.5rem 1.5rem;
+/* 2. Discipline Strip */
+.about-discipline-strip {
+  background-color: #111215;
+  color: #ffffff;
+  padding: 1rem 1.25rem;
 }
 
-.about-section-header {
-  max-width: 42rem;
-  margin-bottom: 2.75rem;
+.about-discipline-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem 1.5rem;
 }
 
-.about-section-heading {
-  margin-top: 0.7rem;
-  font-size: 2rem;
+.about-discipline-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+}
+
+.about-discipline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+/* 3. Asymmetric Editorial Bento */
+.about-bento-section {
+  padding: 3.75rem 1.25rem;
+  background-color: #ffffff;
+}
+
+.about-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.about-bento-tile {
+  border-radius: 22px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-bento-tile--dark {
+  background-color: #14161c;
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(255, 90, 0, 0.14) 0%, transparent 45%),
+    linear-gradient(145deg, #14161c 0%, #1e222c 100%);
+  color: #ffffff;
+}
+
+.about-bento-tile--orange {
+  background: linear-gradient(145deg, #ff5a00 0%, #d94800 100%);
+  color: #ffffff;
+}
+
+.about-bento-tile--light {
+  background: #f5f7fa;
+  border: 1px solid rgba(17, 18, 21, 0.08);
+  border-top: 2px solid rgba(255, 90, 0, 0.45);
+  color: #111215;
+}
+
+.about-tile-kicker {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 0.85rem;
+}
+
+.about-bento-tile--light .about-tile-kicker {
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+.about-tile-heading {
+  font-size: clamp(1.45rem, 2.8vw, 2.2rem);
   font-weight: 800;
-  line-height: 1.14;
+  line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--color-black);
+  margin-bottom: 0.8rem;
 }
 
-.about-heading-light {
-  color: var(--color-white);
+.about-tile-subheading {
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.55rem;
 }
 
-.about-pillars-grid {
+.about-tile-copy {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #cbd5e1;
+  max-width: 38rem;
+}
+
+.about-tile-copy-dark {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.about-tile-quote {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.about-tile-footnote {
+  margin-top: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  opacity: 0.88;
+}
+
+/* 4. Interactive Manifesto Switcher */
+.about-manifesto-section {
+  padding: 3.75rem 1.25rem;
+  background-color: #eef2f7;
+  border-top: 1px solid rgba(17, 18, 21, 0.07);
+  border-bottom: 1px solid rgba(17, 18, 21, 0.07);
+}
+
+.about-manifesto-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
+  align-items: start;
 }
 
-.about-pillar-card {
-  padding: 2.15rem;
-  border-radius: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background-color: var(--color-white);
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+.about-manifesto-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-primary);
+  margin-bottom: 0.85rem;
 }
 
-.about-pillar-card:hover {
-  border-color: rgba(255, 90, 0, 0.4);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.06);
-  transform: translateY(-4px);
-}
-
-.about-card-meta {
+/* Mobile: Horizontal Pill Tabs */
+.about-manifesto-tabs {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.about-card-number {
+.about-manifesto-tab {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.28rem 0.65rem;
-  border-radius: 9999px;
-  background-color: rgba(255, 90, 0, 0.1);
-  font-size: 0.75rem;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  background: #ffffff;
+  border: 1px solid rgba(17, 18, 21, 0.1);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.about-manifesto-tab.is-active {
+  background: #111215;
+  border-color: #111215;
+  color: #ffffff;
+}
+
+.about-tab-arrow {
+  display: none;
+}
+
+.about-manifesto-panel {
+  background: #ffffff;
+  border: 1px solid rgba(17, 18, 21, 0.08);
+  border-radius: 20px;
+  padding: 1.65rem;
+  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.1);
+}
+
+.about-manifesto-heading {
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #111215;
+  margin-bottom: 0.85rem;
+}
+
+.about-manifesto-body {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #475569;
+}
+
+/* 5. Team Roster Grid */
+.about-roster-section {
+  padding: 3.75rem 1.25rem 4.75rem;
+  background-color: #faf8f5;
+}
+
+.about-roster-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.about-roster-title {
+  margin-top: 0.75rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #111215;
+}
+
+.about-roster-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.about-roster-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 18, 21, 0.08);
+  border-radius: 18px;
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-roster-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 90, 0, 0.35);
+  box-shadow: 0 18px 36px -16px rgba(15, 23, 42, 0.12);
+}
+
+.about-roster-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.about-roster-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--color-primary);
 }
 
-.about-card-divider {
-  height: 1px;
-  flex: 1;
-  background-color: rgba(0, 0, 0, 0.08);
-}
-
-.about-pillar-title {
-  font-size: 1.45rem;
+.about-roster-initials {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 10px;
+  background: #111215;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--color-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.about-pillar-desc {
-  margin-top: 0.75rem;
-  font-size: 0.96rem;
-  line-height: 1.7;
-  color: #525252;
-}
-
-/* Approach Section (Dark surface matching Portfolio section) */
-.about-approach-section {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #171717 0%, #0d0d0d 100%);
-  color: var(--color-white);
-  padding: 5.5rem 1.5rem;
-}
-
-.about-approach-glow {
-  position: absolute;
-  top: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(860px, 95vw);
-  height: 460px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 90, 0, 0.08) 0%,
-    rgba(255, 90, 0, 0.02) 48%,
-    transparent 72%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.about-approach-inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.75rem;
-  align-items: start;
-}
-
-.about-approach-lead {
-  margin-top: 1rem;
-  max-width: 32rem;
-  font-size: 0.975rem;
-  line-height: 1.7;
-  color: #a3a3a3;
-}
-
-.about-steps-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-.about-step-card {
-  padding: 1.75rem;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background-color: rgba(255, 255, 255, 0.035);
-  transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.about-step-card:hover {
-  border-color: rgba(255, 90, 0, 0.45);
-  background-color: rgba(255, 255, 255, 0.055);
-}
-
-.about-step-number {
-  display: inline-block;
-  font-size: 0.78rem;
+.about-roster-name {
+  font-size: 1.08rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  color: #111215;
+}
+
+.about-roster-role {
+  margin-top: 0.22rem;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--color-primary);
 }
 
-.about-step-title {
-  margin-top: 0.55rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--color-white);
+.about-roster-bio {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #475569;
+  flex: 1;
 }
 
-.about-step-desc {
-  margin-top: 0.55rem;
-  font-size: 0.925rem;
-  line-height: 1.65;
-  color: #b5b5b5;
-}
-
-/* Closing CTA */
-.about-cta-section {
-  background-color: var(--color-white);
-  padding: 5rem 1.5rem;
-}
-
-.about-cta-box {
-  padding: 2.5rem;
-  border-radius: 24px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background-color: #fafafa;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.about-cta-title {
-  margin-top: 0.55rem;
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  color: var(--color-black);
-}
-
-.about-cta-actions {
+.about-roster-skills {
+  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.875rem;
+  gap: 0.4rem;
 }
 
-/* Tablet & Desktop */
-@media (min-width: 768px) {
-  .about-hero {
-    padding: 10.5rem 2rem 6rem;
-  }
+.about-roster-skill {
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #334155;
+}
 
-  .about-hero-title {
-    font-size: 3.1rem;
-  }
-
-  .about-section-heading {
-    font-size: 2.5rem;
-  }
-
-  .about-pillars-section,
-  .about-approach-section {
-    padding: 6.5rem 2rem;
-  }
-
-  .about-pillars-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
-  }
-
-  .about-steps-grid {
+@media (min-width: 720px) {
+  .about-roster-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.35rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .about-masthead {
+    padding: 5.5rem 2rem 5rem;
   }
 
-  .about-cta-section {
+  .about-masthead-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3.5rem;
+  }
+
+  .about-discipline-inner {
+    justify-content: space-between;
+  }
+
+  .about-bento-section,
+  .about-manifesto-section,
+  .about-roster-section {
     padding: 5.5rem 2rem;
   }
 
-  .about-cta-box {
-    padding: 3rem 3.25rem;
-    flex-direction: row;
-    align-items: center;
+  .about-bento-tile {
+    padding: 2.25rem;
   }
 
-  .about-cta-title {
-    font-size: 2rem;
+  .about-bento-tile--dark,
+  .about-bento-tile--orange {
+    min-height: 250px;
   }
-}
 
-@media (min-width: 1024px) {
-  .about-approach-inner {
+  .about-bento-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.35rem;
+  }
+
+  .about-bento-tile--dark {
+    grid-column: span 7;
+  }
+
+  .about-bento-tile--orange {
+    grid-column: span 5;
+  }
+
+  .about-bento-tile--light {
+    grid-column: span 6;
+  }
+
+  .about-manifesto-grid {
     grid-template-columns: 38% 1fr;
-    gap: 4rem;
+    gap: 3.5rem;
+  }
+
+  /* Desktop: Vertical Editorial Tabs */
+  .about-manifesto-tabs {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .about-manifesto-tab {
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.15rem 1rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(17, 18, 21, 0.12);
+    border-radius: 0;
+    text-align: left;
+    font-size: 1.08rem;
+    color: #64748b;
+  }
+
+  .about-manifesto-tab:hover {
+    color: #111215;
+  }
+
+  .about-manifesto-tab.is-active {
+    background: transparent;
+    color: #111215;
+    padding-left: 1.35rem;
+    border-bottom-color: var(--color-primary);
+  }
+
+  .about-tab-arrow {
+    display: inline-block;
+    color: var(--color-primary);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .about-manifesto-tab.is-active .about-tab-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .about-manifesto-panel {
+    padding: 2.35rem;
+  }
+
+  .about-roster-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
+/* Mobile View Refinements (< 640px) */
+@media (max-width: 639px) {
+  .about-masthead {
+    padding: 2.5rem 1.15rem 2.75rem;
+  }
+
+  .about-masthead-grid {
+    gap: 1.5rem;
+  }
+
+  .about-masthead-title {
+    font-size: clamp(1.75rem, 7.2vw, 2.2rem);
+  }
+
+  .about-masthead-card {
+    padding: 1.35rem;
+    border-radius: 18px;
+  }
+
+  .about-masthead-lead {
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  .about-masthead-links {
+    margin-top: 1.15rem;
+    gap: 0.85rem;
+  }
+
+  .about-pill-btn {
+    padding: 0.78rem 1.4rem;
+    font-size: 0.86rem;
+  }
+
+  .about-discipline-strip {
+    padding: 0.85rem 1.15rem;
+  }
+
+  .about-discipline-inner {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 1.15rem;
+  }
+
+  .about-discipline-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .about-discipline-item {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+  }
+
+  .about-bento-section,
+  .about-manifesto-section {
+    padding: 2.75rem 1.15rem;
+  }
+
+  .about-bento-tile {
+    padding: 1.35rem;
+    border-radius: 18px;
+  }
+
+  .about-tile-heading {
+    font-size: 1.35rem;
+  }
+
+  .about-tile-quote {
+    font-size: 1.5rem;
+  }
+
+  .about-manifesto-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .about-manifesto-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .about-manifesto-tab {
+    flex-shrink: 0;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .about-manifesto-panel {
+    padding: 1.35rem;
+    border-radius: 18px;
+  }
+
+  .about-roster-section {
+    padding: 2.75rem 1.15rem 3.75rem;
+  }
+
+  .about-roster-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .about-roster-card {
+    padding: 1.2rem;
+    border-radius: 16px;
   }
 }

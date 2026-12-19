@@ -7,6 +7,7 @@ export default function ServiceVisual({ services, activeId, onSelect }) {
         <div className="service-visual-grid">
           {services.map((service) => {
             const isActive = service.id === activeId;
+            const Icon = service.icon;
             return (
               <button
                 key={service.id}
@@ -17,7 +18,11 @@ export default function ServiceVisual({ services, activeId, onSelect }) {
                 }`}
                 aria-pressed={isActive}
               >
-                <span className="visual-node-code">{service.number}</span>
+                {Icon && (
+                  <span className="visual-node-icon" aria-hidden="true">
+                    <Icon />
+                  </span>
+                )}
                 <span className="visual-node-label">{service.visualLabel}</span>
               </button>
             );

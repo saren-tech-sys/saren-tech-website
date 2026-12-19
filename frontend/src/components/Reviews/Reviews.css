@@ -1,0 +1,426 @@
+.saren-reviews-section {
+  position: relative;
+  background-color: #f6f4f0;
+  background-image:
+    radial-gradient(circle at 74% 52%, rgba(255, 90, 0, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+    linear-gradient(180deg, #f7f5f1 0%, #f1eee9 60%, #e9e7e4 100%),
+    radial-gradient(rgba(17, 18, 21, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+  color: #111215;
+  padding: 7.5rem 1.5rem 6.5rem;
+  overflow: hidden;
+}
+
+.saren-reviews-separator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.saren-reviews-wave {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.saren-reviews-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.saren-reviews-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.saren-reviews-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 90, 0, 0.09);
+  border: 1px solid rgba(255, 90, 0, 0.2);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.saren-reviews-heading {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #111215;
+  max-width: 30rem;
+}
+
+.saren-reviews-dot {
+  color: var(--color-primary);
+}
+
+.saren-reviews-subtitle {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #4b5563;
+  max-width: 28rem;
+}
+
+.saren-reviews-controls {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.saren-review-nav-btn {
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+  border: 1px solid rgba(17, 18, 21, 0.14);
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(17, 18, 21, 0.06);
+  color: #111215;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.saren-review-nav-btn:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(255, 90, 0, 0.24);
+}
+
+.saren-review-counter {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+}
+
+/* Right Stage */
+.saren-reviews-right {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.saren-reviews-stage {
+  width: 100%;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Individual Review Card Content */
+.saren-review-card-inner {
+  position: relative;
+  height: 100%;
+  padding: 1.65rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.saren-review-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff5a00 0%, #ff8a4c 60%, transparent 100%);
+}
+
+.saren-review-quote-mark {
+  position: absolute;
+  top: 0.5rem;
+  right: 1.35rem;
+  font-family: Georgia, serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba(255, 90, 0, 0.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.saren-review-card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.saren-review-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #1e293b;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.saren-review-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+.saren-review-stars {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 90, 0, 0.09);
+  border: 1px solid rgba(255, 90, 0, 0.18);
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+}
+
+.saren-review-quote {
+  position: relative;
+  z-index: 1;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.saren-review-author {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.saren-review-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: #111215;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.saren-review-author-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.saren-review-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111215;
+}
+
+.saren-review-meta {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.saren-review-verified {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgba(255, 90, 0, 0.1);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Mobile & Tablet: Place controls below the card stack */
+@media (max-width: 899px) {
+  .saren-reviews-container {
+    gap: 1rem;
+  }
+
+  .saren-reviews-left {
+    display: contents;
+  }
+
+  .saren-reviews-eyebrow {
+    order: 1;
+    justify-self: start;
+    margin-bottom: 0;
+  }
+
+  .saren-reviews-heading {
+    order: 2;
+  }
+
+  .saren-reviews-subtitle {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .saren-reviews-right {
+    order: 4;
+    margin-top: 0.75rem;
+  }
+
+  .saren-reviews-controls {
+    order: 5;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Mobile View (< 640px) */
+@media (max-width: 639px) {
+  .saren-reviews-section {
+    padding: 5.25rem 1.25rem 4rem;
+  }
+
+  .saren-reviews-separator {
+    height: 44px;
+  }
+
+  .saren-reviews-container {
+    gap: 2rem;
+  }
+
+  .saren-reviews-controls {
+    margin-top: 1.5rem;
+  }
+
+  .saren-review-nav-btn {
+    width: 2.55rem;
+    height: 2.55rem;
+    font-size: 1rem;
+  }
+
+  .saren-reviews-stage {
+    height: 300px;
+  }
+
+  .saren-review-card-inner {
+    padding: 1.15rem 1.2rem;
+    gap: 0.65rem;
+  }
+
+  .saren-review-quote-mark {
+    top: 0.25rem;
+    right: 0.9rem;
+    font-size: 3.5rem;
+  }
+
+  .saren-review-badge {
+    padding: 0.24rem 0.6rem;
+    font-size: 0.58rem;
+  }
+
+  .saren-review-stars {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .saren-review-quote {
+    font-size: 0.86rem;
+    line-height: 1.52;
+  }
+
+  .saren-review-author {
+    gap: 0.65rem;
+    padding-top: 0.65rem;
+  }
+
+  .saren-review-avatar {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 10px;
+    font-size: 0.7rem;
+  }
+
+  .saren-review-name {
+    font-size: 0.86rem;
+  }
+
+  .saren-review-meta {
+    font-size: 0.7rem;
+  }
+}
+
+/* Tablet View (640px - 899px) */
+@media (min-width: 640px) and (max-width: 899px) {
+  .saren-reviews-section {
+    padding: 6.5rem 2rem 5.5rem;
+  }
+
+  .saren-reviews-separator {
+    height: 60px;
+  }
+
+  .saren-reviews-stage {
+    height: 410px;
+  }
+}
+
+/* Desktop Two-Column Layout */
+@media (min-width: 900px) {
+  .saren-reviews-section {
+    padding: 8.5rem 2rem 7.5rem;
+  }
+
+  .saren-reviews-container {
+    grid-template-columns: 44% 1fr;
+    gap: 3.5rem;
+  }
+
+  .saren-reviews-stage {
+    height: 480px;
+  }
+}

@@ -1,58 +1,41 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
+import HalftoneWordmarkFooter from '../components/Footer/HalftoneWordmarkFooter';
+import { TEAM_DATA } from '../components/Team/teamData';
 import './AboutPage.css';
 
-const PILLARS = [
+const MANIFESTO_TABS = [
   {
-    number: '01',
-    title: 'BUILD',
-    description:
-      'Clean, maintainable engineering across websites, mobile apps, and custom backend systems built to scale reliably.',
+    id: 'vision',
+    label: '01 / Vision',
+    heading: 'Technology should feel effortless for the people using it.',
+    body: 'Too many digital products are slowed down by bloated templates, fragmented tools, or disconnected agencies. At SAREN TECH, we unite engineering, interface design, and growth strategy under one roof so every website, app, and software platform works as one cohesive system.',
   },
   {
-    number: '02',
-    title: 'CREATE',
-    description:
-      'Purposeful user interfaces, brand systems, and engaging visual content crafted for clarity and modern digital presence.',
+    id: 'craft',
+    label: '02 / Craft',
+    heading: 'Clean code and sharp aesthetics are never mutually exclusive.',
+    body: 'From modular React frontends and Plain CSS precision to Django REST APIs and MySQL data architecture, we build for speed, accessibility, and long-term maintainability—never taking shortcuts that break as your business grows.',
   },
   {
-    number: '03',
-    title: 'GROW',
-    description:
-      'Performance-focused funnels, SEO architecture, and measurable digital marketing designed to connect you with customers.',
+    id: 'partnership',
+    label: '03 / Partnership',
+    heading: 'Direct collaboration from first sketch to post-launch scale.',
+    body: 'You talk directly with the builders shipping your product. Weekly milestones, honest technical guidance, and dedicated post-launch care mean your digital presence keeps evolving long after launch day.',
   },
 ];
 
-const WORKFLOW_STEPS = [
-  {
-    number: '01',
-    title: 'Discovery',
-    description:
-      'We align on your business goals, target users, and technical scope before writing a single line of code.',
-  },
-  {
-    number: '02',
-    title: 'Architecture & UI',
-    description:
-      'Clear interface design and modular system planning so every screen and API fits together cleanly.',
-  },
-  {
-    number: '03',
-    title: 'Engineering',
-    description:
-      'Focused full-stack development using modern frontend frameworks, REST APIs, and structured databases.',
-  },
-  {
-    number: '04',
-    title: 'Launch & Growth',
-    description:
-      'Production deployment, performance tuning, and ongoing digital marketing support to help your brand expand.',
-  },
+const DISCIPLINES = [
+  'Websites & Web Apps',
+  'Mobile Applications',
+  'Custom Software',
+  'Video & Brand Media',
+  'Digital Marketing',
 ];
 
 export default function AboutPage() {
-  const pageRef = useRef(null);
+  const [activeTab, setActiveTab] = useState(MANIFESTO_TABS[0].id);
   const { hash } = useLocation();
 
   useEffect(() => {
@@ -64,166 +47,215 @@ export default function AboutPage() {
         } else {
           target.scrollIntoView({ behavior: 'smooth' });
         }
+        return;
       }
-    } else if (window.__lenis) {
+    }
+
+    if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo(0, 0);
     }
   }, [hash]);
 
-  useEffect(() => {
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    const elements = pageRef.current?.querySelectorAll('[data-reveal]') || [];
-    if (prefersReducedMotion) {
-      elements.forEach((el) => el.classList.add('is-revealed'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-revealed');
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.14, rootMargin: '0px 0px -8% 0px' }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const currentManifesto =
+    MANIFESTO_TABS.find((t) => t.id === activeTab) || MANIFESTO_TABS[0];
 
   return (
-    <div ref={pageRef} className="saren-about-page">
+    <div className="about-editorial-page">
       <Navbar />
 
-      <main className="saren-about-main">
-        {/* Intro Hero */}
-        <section className="about-hero" aria-label="About SAREN TECH">
-          <div className="about-container">
-            <p className="about-eyebrow">ABOUT US</p>
-            <h1 className="about-hero-title">
-              We Help Modern Businesses{' '}
-              <span className="about-accent">Build, Create &amp; Grow</span>.
-            </h1>
-            <p className="about-hero-lead">
-              SAREN TECH is a software development and digital solutions company
-              partnering with startups and growing businesses to engineer
-              websites, mobile apps, custom software, and digital growth systems.
-            </p>
+      <main>
+        {/* 1. Light Editorial Masthead */}
+        <section className="about-masthead" aria-label="About SAREN TECH">
+          <div className="about-wrap about-masthead-grid">
+            <div>
+              <div className="about-masthead-meta">
+                <span className="about-meta-kicker">ABOUT US</span>
+                <span className="about-meta-tagline">BUILD. CREATE. GROW.</span>
+              </div>
+              <h1 className="about-masthead-title">
+                We Help Businesses{' '}
+                <span className="about-masthead-orange">
+                  Build, Create &amp; Grow
+                </span>
+                .
+              </h1>
+            </div>
 
-            <div className="about-hero-actions">
-              <Link to="/contact" className="about-btn about-btn-primary">
-                Let&apos;s Talk
-              </Link>
-              <Link to="/services" className="about-btn about-btn-secondary">
-                Explore Services
-              </Link>
+            <div className="about-masthead-card">
+              <span className="about-card-eyebrow">WHO WE ARE</span>
+              <p className="about-masthead-lead">
+                SAREN TECH is a software development and digital solutions
+                company partnering with startups and growing businesses to
+                engineer websites, mobile apps, custom software, and digital
+                growth systems.
+              </p>
+              <div className="about-masthead-links">
+                <Link to="/contact" className="about-pill-btn">
+                  Let&apos;s Talk <span aria-hidden="true">&rarr;</span>
+                </Link>
+                <Link to="/services" className="about-text-link">
+                  Explore Services
+                </Link>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Core Pillars */}
+        {/* 2. Discipline Strip */}
+        <div className="about-discipline-strip" aria-label="Core Disciplines">
+          <div className="about-wrap about-discipline-inner">
+            {DISCIPLINES.map((item) => (
+              <span key={item} className="about-discipline-item">
+                <span className="about-discipline-dot" aria-hidden="true" />
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Asymmetric Editorial Bento */}
         <section
           id="pillars"
-          className="about-pillars-section"
-          aria-label="Core Pillars"
+          className="about-bento-section"
+          aria-label="Who We Are"
         >
-          <div className="about-container">
-            <div className="about-section-header" data-reveal="">
-              <p className="about-eyebrow">OUR FOUNDATION</p>
-              <h2 className="about-section-heading">
-                BUILD. CREATE. GROW<span className="about-accent">.</span>
-              </h2>
-            </div>
+          <div className="about-wrap">
+            <div className="about-bento-grid">
+              <article className="about-bento-tile about-bento-tile--dark">
+                <span className="about-tile-kicker">OUR IDENTITY</span>
+                <h2 className="about-tile-heading">
+                  One Focused Studio. Full-Stack Execution.
+                </h2>
+                <p className="about-tile-copy">
+                  Instead of juggling separate freelancers for UI design,
+                  backend APIs, video production, and SEO, SAREN TECH brings
+                  every discipline together so your brand speaks with one clear
+                  voice.
+                </p>
+              </article>
 
-            <div className="about-pillars-grid">
-              {PILLARS.map((pillar, index) => (
-                <article
-                  key={pillar.title}
-                  data-reveal=""
-                  style={{ '--reveal-delay': `${index * 80}ms` }}
-                  className="about-pillar-card"
-                >
-                  <div className="about-card-meta">
-                    <span className="about-card-number">{pillar.number}</span>
-                    <span className="about-card-divider" aria-hidden="true" />
-                  </div>
-                  <h3 className="about-pillar-title">{pillar.title}</h3>
-                  <p className="about-pillar-desc">{pillar.description}</p>
-                </article>
-              ))}
+              <article className="about-bento-tile about-bento-tile--orange">
+                <span className="about-tile-kicker">MANIFESTO</span>
+                <p className="about-tile-quote">
+                  &ldquo;Think Bigger. Build Smarter. Grow Faster.&rdquo;
+                </p>
+                <span className="about-tile-footnote">
+                  SAREN TECH · DIGITAL STUDIO
+                </span>
+              </article>
+
+              <article className="about-bento-tile about-bento-tile--light">
+                <span className="about-tile-kicker">ARCHITECTURE</span>
+                <h3 className="about-tile-subheading">
+                  Modern Stack, Zero Bloat
+                </h3>
+                <p className="about-tile-copy-dark">
+                  Built with React, Vite, Plain CSS precision, Python/Django
+                  REST APIs, and MySQL—engineered for real-world speed and
+                  maintainability.
+                </p>
+              </article>
+
+              <article className="about-bento-tile about-bento-tile--light">
+                <span className="about-tile-kicker">COLLABORATION</span>
+                <h3 className="about-tile-subheading">
+                  Built Around Real Business Goals
+                </h3>
+                <p className="about-tile-copy-dark">
+                  Every pixel and endpoint is tied to clarity, customer trust,
+                  and measurable growth—not generic agency templates.
+                </p>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* Approach / How We Work */}
+        {/* 4. Interactive Manifesto Switcher */}
         <section
-          id="approach"
-          className="about-approach-section"
-          aria-label="Our Approach"
+          className="about-manifesto-section"
+          aria-label="Our Philosophy"
         >
-          <div className="about-approach-glow" aria-hidden="true" />
-          <div className="about-container about-approach-inner">
-            <div className="about-approach-intro" data-reveal="">
-              <p className="about-eyebrow">HOW WE WORK</p>
-              <h2 className="about-section-heading about-heading-light">
-                Focused Execution, End to End
-                <span className="about-accent">.</span>
-              </h2>
-              <p className="about-approach-lead">
-                No bloated templates or unnecessary layers—just clean code,
-                thoughtful interfaces, and dependable delivery tailored to your
-                business workflow.
-              </p>
+          <div className="about-wrap about-manifesto-grid">
+            <div className="about-manifesto-nav">
+              <p className="about-manifesto-eyebrow">HOW WE THINK</p>
+              <div className="about-manifesto-tabs" role="tablist">
+                {MANIFESTO_TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab.id}
+                    className={`about-manifesto-tab ${
+                      activeTab === tab.id ? 'is-active' : ''
+                    }`}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    <span>{tab.label}</span>
+                    <span className="about-tab-arrow" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="about-steps-grid">
-              {WORKFLOW_STEPS.map((step, index) => (
-                <article
-                  key={step.number}
-                  data-reveal=""
-                  style={{ '--reveal-delay': `${index * 75}ms` }}
-                  className="about-step-card"
-                >
-                  <span className="about-step-number">{step.number}</span>
-                  <h3 className="about-step-title">{step.title}</h3>
-                  <p className="about-step-desc">{step.description}</p>
-                </article>
-              ))}
+            <div className="about-manifesto-panel" role="tabpanel">
+              <h2 className="about-manifesto-heading">
+                {currentManifesto.heading}
+              </h2>
+              <p className="about-manifesto-body">{currentManifesto.body}</p>
             </div>
           </div>
         </section>
 
-        {/* Closing CTA */}
-        <section className="about-cta-section" aria-label="Start a Project">
-          <div className="about-container">
-            <div className="about-cta-box" data-reveal="">
+        {/* 5. Editorial Team Roster Grid */}
+        <section
+          id="team"
+          className="about-roster-section"
+          aria-label="Our Team"
+        >
+          <div className="about-wrap">
+            <div className="about-roster-head">
               <div>
-                <p className="about-eyebrow">NEXT STEP</p>
-                <h2 className="about-cta-title">
-                  Ready to take your business online?
+                <span className="about-meta-kicker">THE TEAM</span>
+                <h2 className="about-roster-title">
+                  The People Behind SAREN TECH
                 </h2>
               </div>
+              <Link to="/contact" className="about-text-link">
+                Start a Conversation &rarr;
+              </Link>
+            </div>
 
-              <div className="about-cta-actions">
-                <Link to="/contact" className="about-btn about-btn-primary">
-                  Start a Project <span aria-hidden="true">&rarr;</span>
-                </Link>
-                <Link to="/projects" className="about-btn about-btn-secondary">
-                  View Our Work
-                </Link>
-              </div>
+            <div className="about-roster-grid">
+              {TEAM_DATA.map((member) => (
+                <article key={member.id} className="about-roster-card">
+                  <div className="about-roster-top">
+                    <span className="about-roster-num">{member.number}</span>
+                    <span className="about-roster-initials">
+                      {member.initials}
+                    </span>
+                  </div>
+                  <h3 className="about-roster-name">{member.name}</h3>
+                  <p className="about-roster-role">{member.designation}</p>
+                  <p className="about-roster-bio">{member.description}</p>
+                  <div className="about-roster-skills">
+                    {member.skills.slice(0, 3).map((skill) => (
+                      <span key={skill} className="about-roster-skill">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
       </main>
+
+      <HalftoneWordmarkFooter />
     </div>
   );
 }

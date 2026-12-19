@@ -1,0 +1,101 @@
+.saren-notfound-page {
+  min-height: 100vh;
+  background-color: #0c0c0b;
+  color: #f3f1ec;
+  display: flex;
+  flex-direction: column;
+}
+
+.saren-notfound-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem 6rem;
+}
+
+.saren-notfound-card {
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+  padding: 3.5rem 2rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 90, 0, 0.14),
+      transparent 60%
+    ),
+    rgba(255, 255, 255, 0.03);
+}
+
+.saren-notfound-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff5a00;
+  margin-bottom: 1rem;
+}
+
+.saren-notfound-title {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.saren-notfound-lead {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 auto 2.25rem;
+  max-width: 460px;
+}
+
+.saren-notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.saren-notfound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.75rem;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.saren-notfound-btn:hover {
+  transform: translateY(-2px);
+}
+
+.saren-notfound-btn-primary {
+  background-color: #ff5a00;
+  color: #ffffff;
+}
+
+.saren-notfound-btn-primary:hover {
+  background-color: #e04f00;
+}
+
+.saren-notfound-btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  background-color: transparent;
+}
+
+.saren-notfound-btn-secondary:hover {
+  border-color: #ff5a00;
+}

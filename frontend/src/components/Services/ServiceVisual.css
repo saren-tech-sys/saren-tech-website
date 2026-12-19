@@ -3,15 +3,15 @@
 }
 
 .service-visual-frame {
-  background: rgba(255, 255, 255, 0.52);
+  background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
   padding: 1.25rem;
   box-shadow:
-    0 24px 55px -18px rgba(18, 33, 24, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 24px 55px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .service-visual-grid {
@@ -31,13 +31,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
+  gap: 0.5rem;
   min-height: 5rem;
-  padding: 1.5rem 1rem;
-  border-radius: 20px;
-  border: 1px solid var(--line-soft);
-  background: var(--glass-surface);
-  color: var(--sage-muted);
+  padding: 1.35rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #a1a7b3;
   text-align: center;
   transition:
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -48,41 +48,52 @@
 }
 
 .visual-node:hover {
-  background: #ffffff;
-  color: var(--forest-ink);
-  border-color: rgba(18, 33, 24, 0.22);
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px -10px rgba(18, 33, 24, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
 }
 
 .visual-node.is-active {
-  background: linear-gradient(145deg, #ffffff 0%, #fff4ec 100%);
-  color: var(--saren-orange);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 90, 0, 0.16) 0%,
+    rgba(255, 90, 0, 0.05) 100%
+  );
+  color: #ffffff;
   border: 1.5px solid var(--saren-orange);
   transform: translateY(-2px);
   box-shadow:
-    0 16px 32px -12px rgba(255, 106, 0, 0.28),
-    0 0 0 4px rgba(255, 106, 0, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 16px 32px -12px rgba(255, 90, 0, 0.35),
+    0 0 0 4px rgba(255, 90, 0, 0.1);
 }
 
-.visual-node-code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  opacity: 0.65;
-  display: block;
+.visual-node-icon {
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
-.visual-node.is-active .visual-node-code {
-  color: var(--saren-orange);
-  opacity: 1;
+.visual-node:hover .visual-node-icon {
+  transform: translateY(-1px);
+}
+
+.visual-node.is-active .visual-node-icon {
+  box-shadow: 0 8px 20px rgba(255, 90, 0, 0.35);
+  transform: scale(1.06);
 }
 
 .visual-node-label {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
@@ -110,6 +121,8 @@
 .visual-node-marketing {
   grid-area: marketing;
   min-height: 4.5rem;
+  flex-direction: row;
+  gap: 0.75rem;
 }
 
 @media (min-width: 900px) {
@@ -144,5 +157,65 @@
 
   .visual-node-marketing {
     min-height: clamp(3.75rem, 7.5vh, 4.5rem);
+  }
+}
+
+/* Compact Sticky Bento on Mobile & Tablet (< 900px) — keeps exact structure */
+@media (max-width: 899px) {
+  .service-visual-frame {
+    background: rgba(24, 27, 34, 0.94);
+    border-radius: 18px;
+    padding: 0.65rem;
+    box-shadow:
+      0 14px 32px -8px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .service-visual-grid {
+    gap: 0.45rem;
+  }
+
+  .visual-node {
+    min-height: 2.6rem;
+    padding: 0.45rem 0.4rem;
+    border-radius: 12px;
+    gap: 0.25rem;
+  }
+
+  .visual-node-website {
+    min-height: 3.1rem;
+  }
+
+  .visual-node-mobile {
+    min-height: 5.8rem;
+  }
+
+  .visual-node-software {
+    min-height: 2.75rem;
+  }
+
+  .visual-node-video {
+    min-height: 2.6rem;
+  }
+
+  .visual-node-marketing {
+    min-height: 2.4rem;
+    gap: 0.45rem;
+  }
+
+  .visual-node-icon {
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 8px;
+  }
+
+  .visual-node-icon svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .visual-node-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
   }
 }

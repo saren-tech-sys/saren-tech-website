@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import logo from '../../assets/images/logo.png';
+import { SOCIAL_URLS, WHATSAPP_NUMBER } from '../../utils/constants';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -17,12 +18,13 @@ const ABOUT_STUDIO_LINKS = [
   { label: 'Team', to: '/#team' },
 ];
 
-// Replace `to` with external social URLs when official handles are ready
 const ABOUT_CONNECT_LINKS = [
-  { label: 'WhatsApp', to: '/contact' },
-  { label: 'Instagram', to: '/contact' },
-  { label: 'Facebook', to: '/contact' },
-  { label: 'LinkedIn', to: '/contact' },
+  WHATSAPP_NUMBER
+    ? { label: 'WhatsApp', href: `https://wa.me/${WHATSAPP_NUMBER}`, external: true }
+    : { label: 'WhatsApp', to: '/contact' },
+  { label: 'Instagram', href: SOCIAL_URLS.instagram, external: true },
+  { label: 'Facebook', href: SOCIAL_URLS.facebook, external: true },
+  { label: 'LinkedIn', href: SOCIAL_URLS.linkedin, external: true },
 ];
 
 export default function Navbar() {
@@ -151,16 +153,8 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Right: Login + Let's Talk CTA */}
+        {/* Right: Let's Talk CTA */}
         <div className="saren-nav-actions">
-          <NavLink
-            to="/login"
-            className={({ isActive }) =>
-              `saren-login-link${isActive ? ' active' : ''}`
-            }
-          >
-            Login
-          </NavLink>
           <Link to="/contact" className="saren-cta-btn">
             Let&apos;s Talk
           </Link>
@@ -211,14 +205,27 @@ export default function Navbar() {
             <ul className="saren-about-list">
               {ABOUT_CONNECT_LINKS.map((subLink) => (
                 <li key={subLink.label}>
-                  <Link
-                    to={subLink.to}
-                    onClick={closeAboutImmediate}
-                    tabIndex={aboutOpen ? 0 : -1}
-                    className="saren-about-item-link"
-                  >
-                    {subLink.label}
-                  </Link>
+                  {subLink.external ? (
+                    <a
+                      href={subLink.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={closeAboutImmediate}
+                      tabIndex={aboutOpen ? 0 : -1}
+                      className="saren-about-item-link"
+                    >
+                      {subLink.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={subLink.to}
+                      onClick={closeAboutImmediate}
+                      tabIndex={aboutOpen ? 0 : -1}
+                      className="saren-about-item-link"
+                    >
+                      {subLink.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -245,15 +252,6 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="saren-mobile-actions">
-          <NavLink
-            to="/login"
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              `saren-mobile-login${isActive ? ' active' : ''}`
-            }
-          >
-            Login
-          </NavLink>
           <Link to="/contact" onClick={closeMenu} className="saren-cta-btn saren-mobile-cta">
             Let&apos;s Talk
           </Link>

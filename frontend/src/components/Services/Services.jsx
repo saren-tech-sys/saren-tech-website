@@ -1,80 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CheckIcon } from '../common/Icons';
+import { SERVICES_DATA } from '../../data/servicesData';
 import ServiceVisual from './ServiceVisual';
 import './Services.css';
-
-const SERVICES_DATA = [
-  {
-    id: 'website-development',
-    number: '01',
-    visualSlot: 'website',
-    visualLabel: 'WEBSITE',
-    title: 'Website Development',
-    description:
-      'Custom, responsive websites and web applications built for speed, accessibility, and long-term scalability.',
-    features: [
-      'Responsive layouts tailored for desktop, tablet, and mobile',
-      'Clean frontend architecture with React and modern APIs',
-      'SEO-ready structure and fast page load performance',
-    ],
-  },
-  {
-    id: 'mobile-app-development',
-    number: '02',
-    visualSlot: 'mobile',
-    visualLabel: 'MOBILE APP',
-    title: 'Mobile App Development',
-    description:
-      'Intuitive iOS and Android applications engineered to deliver reliable performance and seamless user experiences.',
-    features: [
-      'Cross-platform and native mobile app engineering',
-      'Smooth navigation, offline support, and push notifications',
-      'End-to-end API integration and store deployment readiness',
-    ],
-  },
-  {
-    id: 'custom-software-development',
-    number: '03',
-    visualSlot: 'software',
-    visualLabel: 'SOFTWARE',
-    title: 'Custom Software Development',
-    description:
-      'Tailored backend systems, internal dashboards, and workflow automation built around your exact business operations.',
-    features: [
-      'Scalable REST APIs and database architecture with Django & MySQL',
-      'Role-based admin panels and business workflow tools',
-      'Maintainable, modular codebase built for future expansion',
-    ],
-  },
-  {
-    id: 'video-editing-content',
-    number: '04',
-    visualSlot: 'video',
-    visualLabel: 'VIDEO & CONTENT',
-    title: 'Video Editing & Content Creation',
-    description:
-      'Sharp, engaging visual storytelling and branded media designed to capture attention across digital platforms.',
-    features: [
-      'High-retention short-form and long-form video editing',
-      'Product explainers, motion graphics, and brand reels',
-      'Consistent visual pacing aligned with your brand identity',
-    ],
-  },
-  {
-    id: 'digital-marketing',
-    number: '05',
-    visualSlot: 'marketing',
-    visualLabel: 'MARKETING',
-    title: 'Digital Marketing',
-    description:
-      'Data-driven digital campaigns focused on expanding your reach, strengthening brand visibility, and converting customers.',
-    features: [
-      'Search engine optimization and targeted social campaigns',
-      'Conversion-focused landing funnels and analytics tracking',
-      'Clear reporting tied to measurable business growth',
-    ],
-  },
-];
 
 export default function Services() {
   const [activeId, setActiveId] = useState(SERVICES_DATA[0].id);
@@ -111,7 +40,7 @@ export default function Services() {
 
         const activeIndex = Math.min(
           SERVICES_DATA.length - 1,
-          Math.round(progress * (SERVICES_DATA.length - 1))
+          Math.floor(progress * SERVICES_DATA.length * 0.999)
         );
         const nextId = SERVICES_DATA[activeIndex].id;
         setActiveId((prev) => (prev === nextId ? prev : nextId));
@@ -147,6 +76,7 @@ export default function Services() {
 
             let bestId = null;
             let bestRatio = 0;
+
             ratiosRef.current.forEach((ratio, id) => {
               if (ratio > bestRatio) {
                 bestRatio = ratio;
@@ -188,12 +118,20 @@ export default function Services() {
     const index = SERVICES_DATA.findIndex((item) => item.id === id);
     const section = sectionRef.current;
 
-    if (window.matchMedia('(min-width: 900px)').matches && section && index !== -1) {
+    if (
+      window.matchMedia('(min-width: 900px)').matches &&
+      section &&
+      index !== -1
+    ) {
       const totalTrack = section.offsetHeight - window.innerHeight;
       const sectionTop = section.getBoundingClientRect().top + window.scrollY;
       const targetY =
-        sectionTop + (index / (SERVICES_DATA.length - 1)) * totalTrack;
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
+        sectionTop + ((index + 0.5) / SERVICES_DATA.length) * totalTrack;
+      if (window.__lenis) {
+        window.__lenis.scrollTo(targetY, { duration: 1.0 });
+      } else {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
     } else {
       const target = itemRefs.current[id];
       if (target) {
@@ -236,6 +174,7 @@ export default function Services() {
             >
               {SERVICES_DATA.map((service) => {
                 const isActive = service.id === activeId;
+                const Icon = service.icon;
                 return (
                   <article
                     key={service.id}
@@ -246,7 +185,9 @@ export default function Services() {
                     className={`saren-service-card${isActive ? ' is-active' : ''}`}
                   >
                     <div className="saren-service-meta">
-                      <span className="saren-service-number">{service.number}</span>
+                      <span className="saren-service-icon-badge" aria-hidden="true">
+                        <Icon />
+                      </span>
                       <span className="saren-service-divider" aria-hidden="true" />
                     </div>
 
@@ -256,18 +197,30 @@ export default function Services() {
                     <ul className="saren-service-features">
                       {service.features.map((feature) => (
                         <li key={feature} className="saren-service-feature-item">
-                          <span className="saren-feature-dot" aria-hidden="true" />
+                          <span className="saren-feature-check" aria-hidden="true">
+                            <CheckIcon />
+                          </span>
                           <span>{feature}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <Link to="/services" className="saren-service-link">
-                      Explore Service
-                      <span className="saren-service-arrow" aria-hidden="true">
-                        &rarr;
-                      </span>
-                    </Link>
+                    <div className="saren-service-footer">
+                      <ul className="saren-service-tags" aria-label="Capabilities">
+                        {service.tags.map((tag) => (
+                          <li key={tag} className="saren-service-tag">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Link to="/services" className="saren-service-link">
+                        Explore Service
+                        <span className="saren-service-arrow" aria-hidden="true">
+                          &rarr;
+                        </span>
+                      </Link>
+                    </div>
                   </article>
                 );
               })}

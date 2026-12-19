@@ -1,0 +1,83 @@
+.saren-wa-float {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.saren-wa-float-label {
+  display: none;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  background-color: #111215;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+}
+
+.saren-wa-float-circle {
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 12px 28px rgba(37, 211, 102, 0.36),
+    0 4px 12px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.saren-wa-float-circle svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.saren-wa-float:hover .saren-wa-float-circle {
+  transform: translateY(-3px) scale(1.05);
+  background-color: #1ebe5d;
+  box-shadow:
+    0 16px 34px rgba(37, 211, 102, 0.45),
+    0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width: 768px) {
+  .saren-wa-float {
+    right: 1.75rem;
+    bottom: 1.75rem;
+  }
+
+  .saren-wa-float-label {
+    display: inline-flex;
+  }
+
+  .saren-wa-float:hover .saren-wa-float-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saren-wa-float-label,
+  .saren-wa-float-circle {
+    transition: none;
+  }
+}

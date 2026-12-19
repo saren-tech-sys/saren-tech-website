@@ -24,3 +24,4 @@ class ProjectListView(generics.ListAPIView):
 class ContactInquiryCreateView(generics.CreateAPIView):
     queryset = ContactInquiry.objects.all()
     serializer_class = ContactInquirySerializer
+    throttle_scope = 'inquiries'
