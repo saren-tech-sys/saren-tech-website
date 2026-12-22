@@ -1,10 +1,35 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import HalftoneWordmarkFooter from '../components/Footer/HalftoneWordmarkFooter';
 import { CheckIcon } from '../components/common/Icons';
 import { SERVICES_DATA } from '../data/servicesData';
+import { fetchServicesWithFallback } from '../utils/siteContent';
+import servicesHeroImg from '../assets/services/services-hero.png';
 import './ServicesPage.css';
+
+const DELIVERY_PROCESS = [
+  {
+    step: '01',
+    title: 'Discovery & Scope',
+    desc: 'We align on business goals, user flows, technical requirements, and launch milestones.',
+  },
+  {
+    step: '02',
+    title: 'Design & Architecture',
+    desc: 'Wireframes, visual systems, and scalable backend schemas crafted before a single line ships.',
+  },
+  {
+    step: '03',
+    title: 'Iterative Engineering',
+    desc: 'Weekly staging previews so you can test features early and guide refinements in real time.',
+  },
+  {
+    step: '04',
+    title: 'Launch & Growth',
+    desc: 'Production deployment, performance audits, analytics setup, and post-launch support.',
+  },
+];
 
 const ENGAGEMENT_MODELS = [
   {
@@ -15,7 +40,7 @@ const ENGAGEMENT_MODELS = [
     description:
       'Ideal for launching a company website, MVP mobile app, or targeted campaign with clearly defined milestones and timelines.',
     highlights: [
-      'Best for: New Websites & MVPs',
+      'New Websites & MVPs',
       'Weekly Milestone Demos',
       'Clear Scope & Launch Timeline',
     ],
@@ -28,8 +53,8 @@ const ENGAGEMENT_MODELS = [
     description:
       'Continuous full-stack development, UI refinements, and feature rollouts built around your evolving product roadmap.',
     highlights: [
-      'Best for: Scaling Platforms & Apps',
-      'Direct Slack / Sprint Collaboration',
+      'Scaling Platforms & Apps',
+      'Direct Sprint Collaboration',
       'Continuous Feature & API Delivery',
     ],
   },
@@ -41,33 +66,55 @@ const ENGAGEMENT_MODELS = [
     description:
       'Consistent brand video production, SEO optimization, and conversion-focused campaigns to sustain customer growth.',
     highlights: [
-      'Best for: Brand Reach & Leads',
+      'Brand Reach & Leads',
       'Monthly Video & Content Drops',
-      'SEO & Funnel Performance Tracking',
+      'SEO & Funnel Tracking',
     ],
   },
 ];
 
 export default function ServicesPage() {
+  const { hash } = useLocation();
+  const [services, setServices] = useState(SERVICES_DATA);
   const [selectedId, setSelectedId] = useState('all');
   const [mobileExpandedId, setMobileExpandedId] = useState(SERVICES_DATA[0].id);
-  const [activeModelId, setActiveModelId] = useState(ENGAGEMENT_MODELS[0].id);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    let active = true;
+    fetchServicesWithFallback().then((list) => {
+      if (active && list.length > 0) {
+        setServices(list);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.replace('#', ''));
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [hash]);
 
   const visibleServices =
     selectedId === 'all'
-      ? SERVICES_DATA
-      : SERVICES_DATA.filter((service) => service.id === selectedId);
+      ? services
+      : services.filter((service) => service.id === selectedId);
 
   return (
     <div className="services-page">
       <Navbar />
 
       <main>
-        {/* 1. Architectural Split Header + Interactive Capability Matrix */}
+        {/* 1. Executive Split Masthead + Delivery Guarantees */}
         <section className="services-page-hero" aria-label="Our Services">
           <div className="services-page-container">
             <div className="services-page-header-split">
@@ -82,59 +129,30 @@ export default function ServicesPage() {
                 <p className="services-page-lead">
                   From high-speed websites and mobile applications to custom
                   backend software, video storytelling, and digital marketing —
-                  we build everything needed to take your business online.
+                  we engineer everything needed to scale your business online.
                 </p>
+
+                <div className="services-hero-actions">
+                  <Link to="/contact" className="services-hero-btn-primary">
+                    Start a Project &rarr;
+                  </Link>
+                  <a href="#catalog" className="services-hero-btn-secondary">
+                    Explore Capabilities
+                  </a>
+                </div>
               </div>
 
-              {/* Right: Interactive Capability Matrix */}
-              <div
-                className="services-matrix-card"
-                aria-label="Service Quick Selector"
-              >
-                <div className="services-matrix-top">
-                  <span className="services-matrix-label">
-                    CORE DISCIPLINES
-                  </span>
-                  <button
-                    type="button"
-                    className={`services-matrix-all ${
-                      selectedId === 'all' ? 'is-active' : ''
-                    }`}
-                    onClick={() => setSelectedId('all')}
-                  >
-                    View All ({SERVICES_DATA.length})
-                  </button>
-                </div>
-
-                <div className="services-matrix-grid">
-                  {SERVICES_DATA.map((service) => {
-                    const IconComponent = service.icon;
-                    const isSelected = selectedId === service.id;
-                    return (
-                      <button
-                        key={service.id}
-                        type="button"
-                        className={`services-matrix-tile ${
-                          isSelected ? 'is-selected' : ''
-                        }`}
-                        onClick={() =>
-                          setSelectedId(isSelected ? 'all' : service.id)
-                        }
-                      >
-                        <span className="services-matrix-icon">
-                          <IconComponent />
-                        </span>
-                        <span className="services-matrix-name">
-                          {service.visualLabel}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+              {/* Right: Isometric Digital Solutions Illustration */}
+              <div className="services-hero-visual">
+                <img
+                  src={servicesHeroImg}
+                  alt="Digital product engineering and design"
+                  className="services-hero-illustration"
+                />
               </div>
             </div>
 
-            {/* Segmented Tab Dock */}
+            {/* Clean Architectural Filter Bar */}
             <div
               className="services-page-filter-dock"
               role="tablist"
@@ -144,22 +162,20 @@ export default function ServicesPage() {
                 type="button"
                 role="tab"
                 aria-selected={selectedId === 'all'}
-                className={`services-page-filter-btn ${
-                  selectedId === 'all' ? 'is-active' : ''
-                }`}
+                className={`services-page-filter-btn ${selectedId === 'all' ? 'is-active' : ''
+                  }`}
                 onClick={() => setSelectedId('all')}
               >
-                All Services
+                All Services ({services.length})
               </button>
-              {SERVICES_DATA.map((service) => (
+              {services.map((service) => (
                 <button
                   key={service.id}
                   type="button"
                   role="tab"
                   aria-selected={selectedId === service.id}
-                  className={`services-page-filter-btn ${
-                    selectedId === service.id ? 'is-active' : ''
-                  }`}
+                  className={`services-page-filter-btn ${selectedId === service.id ? 'is-active' : ''
+                    }`}
                   onClick={() => setSelectedId(service.id)}
                 >
                   {service.title}
@@ -169,8 +185,9 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 2. Detailed Service Cards */}
+        {/* 2. Detailed Service Dossiers (Alternating Left/Right) */}
         <section
+          id="catalog"
           className="services-page-catalog"
           aria-label="Service Capabilities"
         >
@@ -181,13 +198,16 @@ export default function ServicesPage() {
                 const isReversed = index % 2 === 1;
                 const isExpanded =
                   selectedId !== 'all' || mobileExpandedId === service.id;
+                const serviceNum = String(
+                  services.findIndex((s) => s.id === service.id) + 1
+                ).padStart(2, '0');
+
                 return (
                   <article
                     key={service.id}
                     id={`service-${service.id}`}
-                    className={`services-page-card${
-                      isReversed ? ' is-reversed' : ''
-                    }${isExpanded ? ' is-expanded' : ''}`}
+                    className={`services-page-card${isReversed ? ' is-reversed' : ''
+                      }${isExpanded ? ' is-expanded' : ''}`}
                   >
                     {/* Mobile Compact Accordion Trigger */}
                     <button
@@ -205,7 +225,7 @@ export default function ServicesPage() {
                       </span>
                       <span className="services-page-mobile-meta">
                         <span className="services-page-mobile-label">
-                          {service.visualLabel}
+                          {serviceNum} &middot; {service.visualLabel}
                         </span>
                         <span className="services-page-mobile-title">
                           {service.title}
@@ -224,9 +244,14 @@ export default function ServicesPage() {
                         <span className="services-page-icon-wrap">
                           <IconComponent />
                         </span>
-                        <span className="services-page-card-label">
-                          {service.visualLabel}
-                        </span>
+                        <div className="services-page-card-meta">
+                          <span className="services-page-card-num">
+                            {serviceNum}
+                          </span>
+                          <span className="services-page-card-label">
+                            {service.visualLabel}
+                          </span>
+                        </div>
                       </div>
 
                       <h2 className="services-page-card-title">
@@ -236,19 +261,9 @@ export default function ServicesPage() {
                         {service.description}
                       </p>
 
-                      <div className="services-page-tags">
-                        {service.tags.map((tag) => (
-                          <span key={tag} className="services-page-tag">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="services-page-card-right">
-                      <div>
+                      <div className="services-page-deliverables">
                         <p className="services-page-features-title">
-                          Key Deliverables
+                          KEY DELIVERABLES
                         </p>
                         <ul className="services-page-features">
                           {service.features.map((feature) => (
@@ -263,9 +278,44 @@ export default function ServicesPage() {
                         </ul>
                       </div>
 
-                      <Link to="/contact" className="services-page-card-cta">
-                        Discuss {service.visualLabel} &rarr;
-                      </Link>
+                      <div className="services-page-card-footer">
+                        <div className="services-page-tags">
+                          {service.tags.map((tag) => (
+                            <span key={tag} className="services-page-tag">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <Link to="/contact" className="services-page-card-cta">
+                          Discuss {service.visualLabel} &rarr;
+                        </Link>
+                      </div>
+                    </div>
+
+                    <div className="services-page-card-right">
+                      <div className="services-page-visual-stage">
+                        <span className="services-page-visual-watermark" aria-hidden="true">
+                          {serviceNum}
+                        </span>
+                        {service.image ? (
+                          <img
+                            src={service.image}
+                            alt={service.title}
+                            className="services-page-visual-img"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="services-page-visual-fallback">
+                            <span className="services-page-visual-fallback-icon">
+                              <IconComponent />
+                            </span>
+                            <span className="services-page-visual-fallback-label">
+                              {service.visualLabel} ENGINEERING
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </article>
                 );
@@ -274,110 +324,94 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 3. Interactive Engagement Mode Switcher */}
+        {/* 3. 4-Step Delivery Process */}
+        <section
+          className="services-process-section"
+          aria-label="Our Delivery Process"
+        >
+          <div className="services-page-container">
+            <div className="services-process-header">
+              <span className="services-page-kicker">WORKFLOW</span>
+              <h2 className="services-page-section-heading">
+                From Idea to Production in Four Disciplined Phases
+              </h2>
+            </div>
+
+            <div className="services-process-grid">
+              {DELIVERY_PROCESS.map((item) => (
+                <article key={item.step} className="services-process-card">
+                  <span className="services-process-step">{item.step}</span>
+                  <h3 className="services-process-title">{item.title}</h3>
+                  <p className="services-process-desc">{item.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Editorial Engagement Ledger */}
         <section
           className="services-page-models"
           aria-label="Engagement Models"
         >
           <div className="services-page-container">
             <div className="services-page-models-header">
-              <span className="services-page-eyebrow services-page-eyebrow--light">
-                HOW WE ENGAGE
-              </span>
-              <h2 className="services-page-section-heading">
-                Flexible Collaboration Tailored to Your Scope
-              </h2>
+              <div>
+                <span className="services-page-kicker">HOW WE ENGAGE</span>
+                <h2 className="services-page-section-heading">
+                  Flexible Collaboration Tailored to Your Scope
+                </h2>
+              </div>
               <p className="services-page-section-sub">
-                Choose the collaboration model that fits your stage—from
-                fixed-scope launches to ongoing engineering and growth.
+                Whether you need a one-time launch, an embedded engineering
+                partner, or ongoing growth support — we adapt to how your team
+                works.
               </p>
             </div>
 
-            <div className="services-engage-shell">
-              <div
-                className="services-engage-tabs"
-                role="tablist"
-                aria-label="Engagement Models"
-              >
-                {ENGAGEMENT_MODELS.map((model) => {
-                  const isActive = activeModelId === model.id;
-                  return (
-                    <button
-                      key={model.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`services-engage-tab${
-                        isActive ? ' is-active' : ''
-                      }`}
-                      onClick={() => setActiveModelId(model.id)}
-                    >
-                      <span className="services-engage-num">{model.num}</span>
-                      <span className="services-engage-tab-text">
-                        <span className="services-engage-tab-tag">
-                          {model.tag}
-                        </span>
-                        <span className="services-engage-tab-title">
-                          {model.title}
-                        </span>
+            <div className="services-engage-ledger">
+              {ENGAGEMENT_MODELS.map((model) => (
+                <article key={model.id} className="services-engage-row">
+                  <div className="services-engage-row-id">
+                    <span className="services-engage-row-num">
+                      {model.num}
+                    </span>
+                    <div className="services-engage-row-heading">
+                      <span className="services-engage-row-tag">
+                        {model.tag}
                       </span>
-                      <span
-                        className="services-engage-tab-arrow"
-                        aria-hidden="true"
-                      >
-                        &rarr;
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {(() => {
-                const currentModel =
-                  ENGAGEMENT_MODELS.find((m) => m.id === activeModelId) ||
-                  ENGAGEMENT_MODELS[0];
-                return (
-                  <article
-                    key={currentModel.id}
-                    className="services-engage-spotlight"
-                    role="tabpanel"
-                  >
-                    <div className="services-engage-spot-top">
-                      <span className="services-engage-spot-pill">
-                        {currentModel.tag}
-                      </span>
-                      <span className="services-engage-spot-num">
-                        {currentModel.num} / 03
-                      </span>
+                      <h3 className="services-engage-row-title">
+                        {model.title}
+                      </h3>
                     </div>
+                  </div>
 
-                    <h3 className="services-engage-spot-title">
-                      {currentModel.title}
-                    </h3>
-                    <p className="services-engage-spot-desc">
-                      {currentModel.description}
+                  <div className="services-engage-row-body">
+                    <p className="services-engage-row-desc">
+                      {model.description}
                     </p>
-
-                    <ul className="services-engage-spot-list">
-                      {currentModel.highlights.map((item) => (
-                        <li key={item} className="services-engage-spot-item">
-                          <CheckIcon className="services-engage-spot-check" />
+                    <ul className="services-engage-row-points">
+                      {model.highlights.map((item) => (
+                        <li key={item} className="services-engage-row-point">
+                          <CheckIcon className="services-engage-row-check" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
+                  </div>
 
-                    <Link to="/contact" className="services-engage-spot-cta">
-                      Choose {currentModel.tag} &rarr;
+                  <div className="services-engage-row-action">
+                    <Link to="/contact" className="services-engage-row-cta">
+                      Discuss Model &rarr;
                     </Link>
-                  </article>
-                );
-              })()}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 4. Bottom CTA */}
+        {/* 5. Bottom CTA */}
         <section className="services-page-cta-band" aria-label="Start a Project">
           <div className="services-page-container services-page-cta-inner">
             <h2 className="services-page-cta-heading">

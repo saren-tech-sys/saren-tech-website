@@ -1,3 +1,8 @@
+import serviceWebsiteImg from '../assets/services/service-website.png';
+import serviceMobileImg from '../assets/services/service-mobile.png';
+import serviceSoftwareImg from '../assets/services/service-software.png';
+import serviceVideoImg from '../assets/services/service-video.png';
+import serviceMarketingImg from '../assets/services/service-marketing.png';
 import {
   CpuLayersIcon,
   FilmPlayIcon,
@@ -13,6 +18,7 @@ export const SERVICES_DATA = [
     visualSlot: 'website',
     visualLabel: 'WEBSITE',
     icon: GlobeCodeIcon,
+    image: serviceWebsiteImg,
     title: 'Website Development',
     description:
       'Custom, responsive websites and web applications built for speed, accessibility, and long-term scalability.',
@@ -29,6 +35,7 @@ export const SERVICES_DATA = [
     visualSlot: 'mobile',
     visualLabel: 'MOBILE APP',
     icon: SmartphoneIcon,
+    image: serviceMobileImg,
     title: 'Mobile App Development',
     description:
       'Intuitive iOS and Android applications engineered to deliver reliable performance and seamless user experiences.',
@@ -45,6 +52,7 @@ export const SERVICES_DATA = [
     visualSlot: 'software',
     visualLabel: 'SOFTWARE',
     icon: CpuLayersIcon,
+    image: serviceSoftwareImg,
     title: 'Custom Software Development',
     description:
       'Tailored backend systems, internal dashboards, and workflow automation built around your exact business operations.',
@@ -61,6 +69,7 @@ export const SERVICES_DATA = [
     visualSlot: 'video',
     visualLabel: 'VIDEO & CONTENT',
     icon: FilmPlayIcon,
+    image: serviceVideoImg,
     title: 'Video Editing & Content Creation',
     description:
       'Sharp, engaging visual storytelling and branded media designed to capture attention across digital platforms.',
@@ -77,6 +86,7 @@ export const SERVICES_DATA = [
     visualSlot: 'marketing',
     visualLabel: 'MARKETING',
     icon: TrendUpIcon,
+    image: serviceMarketingImg,
     title: 'Digital Marketing',
     description:
       'Data-driven digital campaigns focused on expanding your reach, strengthening brand visibility, and converting customers.',

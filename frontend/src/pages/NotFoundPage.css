@@ -1,7 +1,7 @@
 .saren-notfound-page {
   min-height: 100vh;
-  background-color: #0c0c0b;
-  color: #f3f1ec;
+  background-color: #ffffff;
+  color: #111215;
   display: flex;
   flex-direction: column;
 }
@@ -11,29 +11,56 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5rem 1.5rem 6rem;
+  padding: 2.5rem 1.25rem 4rem;
+  background-image: radial-gradient(
+    circle at 80% 25%,
+    rgba(255, 90, 0, 0.06) 0%,
+    transparent 45%
+  );
 }
 
-.saren-notfound-card {
-  max-width: 640px;
+.saren-notfound-shell {
+  max-width: 1120px;
   width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.saren-notfound-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saren-notfound-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.saren-notfound-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  padding: 3.5rem 2rem;
-  border-radius: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: radial-gradient(
-      circle at 50% 0%,
-      rgba(255, 90, 0, 0.14),
-      transparent 60%
-    ),
-    rgba(255, 255, 255, 0.03);
 }
 
 .saren-notfound-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background-color: rgba(255, 90, 0, 0.1);
+  border: 1px solid rgba(255, 90, 0, 0.28);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #ff5a00;
   margin-bottom: 1rem;
@@ -41,20 +68,24 @@
 
 .saren-notfound-title {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: #ffffff;
+  line-height: 1.08;
+  color: #111215;
   margin-bottom: 1rem;
+}
+
+.saren-notfound-accent {
+  color: #ff5a00;
 }
 
 .saren-notfound-lead {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
-  margin: 0 auto 2.25rem;
+  color: #475569;
+  margin: 0 0 2rem;
   max-width: 460px;
 }
 
@@ -62,19 +93,25 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.85rem;
+  width: 100%;
 }
 
 .saren-notfound-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.9rem 1.75rem;
+  padding: 0.88rem 1.75rem;
   border-radius: 999px;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .saren-notfound-btn:hover {
@@ -84,6 +121,7 @@
 .saren-notfound-btn-primary {
   background-color: #ff5a00;
   color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(255, 90, 0, 0.55);
 }
 
 .saren-notfound-btn-primary:hover {
@@ -91,11 +129,75 @@
 }
 
 .saren-notfound-btn-secondary {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  background-color: transparent;
+  border: 1.5px solid rgba(17, 18, 21, 0.2);
+  color: #111215;
+  background-color: #ffffff;
 }
 
 .saren-notfound-btn-secondary:hover {
-  border-color: #ff5a00;
+  border-color: #111215;
+  background-color: #111215;
+  color: #ffffff;
+}
+
+.saren-notfound-quicklinks {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem 1.15rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.saren-notfound-quicklinks a {
+  color: #111215;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 90, 0, 0.45);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.saren-notfound-quicklinks a:hover {
+  color: #ff5a00;
+}
+
+@media (min-width: 900px) {
+  .saren-notfound-main {
+    padding: 4rem 2rem 5rem;
+  }
+
+  .saren-notfound-shell {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+  }
+
+  .saren-notfound-visual {
+    order: 2;
+  }
+
+  .saren-notfound-img {
+    max-width: 450px;
+  }
+
+  .saren-notfound-content {
+    order: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .saren-notfound-actions,
+  .saren-notfound-quicklinks {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .saren-notfound-btn {
+    flex: 1 1 140px;
+    padding: 0.82rem 1.2rem;
+    font-size: 0.88rem;
+  }
 }

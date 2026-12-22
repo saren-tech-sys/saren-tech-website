@@ -2,40 +2,40 @@ import heroBg from '../assets/images/hero-bg.png';
 import logoImg from '../assets/images/logo.png';
 
 /**
- * Reusable project showcase data for SAREN TECH.
- * Replace `screenshot` and `liveUrl` as new project assets are added.
+ * Client project showcase data for SAREN TECH.
+ * Swap `title`, `category`, `screenshot`, and `liveUrl` as live client launches are added.
  */
 export const PROJECTS_DATA = [
   {
-    id: 'saren-tech-platform',
-    title: 'SAREN TECH Official Platform',
-    category: 'Web Application',
+    id: 'client-booking-platform',
+    title: 'Event & Service Booking Platform',
+    category: 'Client Web App',
     screenshot: heroBg,
     description:
-      'Responsive company web platform featuring glassmorphism navigation, scroll-driven service architecture, and Django REST integration.',
-    techStack: ['React.js', 'Plain CSS', 'Django REST', 'MySQL'],
+      'Built a fast, mobile-first booking and discovery web application from scratch with real-time slot availability, automated inquiry routing, and an admin dashboard.',
+    techStack: ['React.js', 'REST API', 'MySQL', 'Responsive UI', 'SEO'],
     liveUrl: null,
     staggerClass: 'stagger-left',
   },
   {
-    id: 'brand-identity-system',
-    title: 'SAREN TECH Digital Identity',
-    category: 'Brand & UI System',
+    id: 'client-edtech-portal',
+    title: 'EdTech Counseling & Lead Portal',
+    category: 'Client Platform',
     screenshot: logoImg,
     description:
-      'Cohesive visual design system built around crisp typography, high-contrast surfaces, and #FF5A00 interactive highlights.',
-    techStack: ['UI Architecture', 'CSS Grid', 'Responsive Design'],
+      'Revamped a client’s student counseling platform into a high-converting, responsive web experience with interactive country guides, lead capture funnels, and CRM sync.',
+    techStack: ['React.js', 'Django REST', 'MySQL', 'Analytics', 'UI/UX'],
     liveUrl: null,
     staggerClass: 'stagger-center',
   },
   {
-    id: 'full-stack-api-core',
-    title: 'Scalable Web & API Core',
+    id: 'client-commerce-suite',
+    title: 'Custom D2C Storefront & Operations Hub',
     category: 'Custom Software',
     screenshot: heroBg,
     description:
-      'Modular frontend-to-backend architecture engineered for client inquiries, service management, and portfolio publishing.',
-    techStack: ['Vite', 'Axios', 'Python', 'Django Admin'],
+      'Engineered an end-to-end digital storefront and inventory workflow system tailored for a growing retail brand, improving checkout speed and order tracking.',
+    techStack: ['Vite', 'Python', 'Django Admin', 'Payment API', 'Cloud'],
     liveUrl: null,
     staggerClass: 'stagger-right',
   },

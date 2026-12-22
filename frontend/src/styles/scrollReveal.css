@@ -1,0 +1,46 @@
+/* Global Scroll-Triggered Reveal Animations */
+.sr-item {
+  opacity: 0;
+  will-change: opacity, transform, clip-path;
+  transition:
+    opacity 0.92s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 1s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition-delay: var(--sr-delay, 0ms) !important;
+}
+
+.sr-item[data-sr='clip-up'] {
+  transform: translateY(24px);
+  clip-path: inset(12% 0 0 0);
+}
+
+.sr-item[data-sr='tilt-up'] {
+  transform: perspective(1000px) rotateX(5deg) translateY(26px) scale(0.98);
+}
+
+.sr-item[data-sr='slide-left'] {
+  transform: translateX(-28px);
+}
+
+.sr-item[data-sr='slide-right'] {
+  transform: translateX(28px);
+}
+
+.sr-item[data-sr='zoom-pop'] {
+  transform: scale(0.94) translateY(16px);
+}
+
+.sr-item.is-revealed {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-item {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

@@ -4,6 +4,7 @@ import HalftoneWordmarkFooter from '../components/Footer/HalftoneWordmarkFooter'
 import api from '../services/api';
 import { SERVICES_DATA } from '../data/servicesData';
 import { CONTACT_EMAIL, SOCIAL_URLS, WHATSAPP_NUMBER } from '../utils/constants';
+import { fetchSiteSettingsWithFallback } from '../utils/siteContent';
 import instagramQr from '../assets/images/instagram-qr.jpg';
 import './ContactPage.css';
 
@@ -110,6 +111,11 @@ const NEXT_STEPS = [
 ];
 
 export default function ContactPage() {
+  const [siteInfo, setSiteInfo] = useState({
+    email: CONTACT_EMAIL,
+    whatsappNumber: WHATSAPP_NUMBER,
+    socials: SOCIAL_URLS,
+  });
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [activeStep, setActiveStep] = useState(0);
@@ -119,6 +125,13 @@ export default function ContactPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let active = true;
+    fetchSiteSettingsWithFallback().then((info) => {
+      if (active) setSiteInfo(info);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleChange = (e) => {
@@ -186,8 +199,8 @@ export default function ContactPage() {
     .filter(Boolean)
     .join('\n');
 
-  const whatsappHref = WHATSAPP_NUMBER
-    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappText)}`
+  const whatsappHref = siteInfo.whatsappNumber
+    ? `https://wa.me/${siteInfo.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`
     : `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
 
   return (
@@ -220,7 +233,7 @@ export default function ContactPage() {
                 {/* Structured QR + Socials Panel */}
                 <div className="contact-studio-connect-box">
                   <a
-                    href={SOCIAL_URLS.instagram}
+                    href={siteInfo.socials.instagram}
                     target="_blank"
                     rel="noreferrer"
                     className="contact-studio-qr-wrap"
@@ -247,7 +260,7 @@ export default function ContactPage() {
                       {SOCIAL_ITEMS.map((item) => (
                         <a
                           key={item.id}
-                          href={item.href}
+                          href={siteInfo.socials[item.id] || item.href}
                           target="_blank"
                           rel="noreferrer"
                           className="contact-studio-social-btn"
@@ -263,7 +276,7 @@ export default function ContactPage() {
 
                 {/* Full-Width Direct Email Bar */}
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={`mailto:${siteInfo.email}`}
                   className="contact-studio-email"
                 >
                   <span className="contact-studio-email-left">
@@ -285,7 +298,7 @@ export default function ContactPage() {
                         strokeLinejoin="round"
                       />
                     </svg>
-                    <span>{CONTACT_EMAIL}</span>
+                    <span>{siteInfo.email}</span>
                   </span>
                   <span className="contact-studio-email-arrow" aria-hidden="true">
                     &#8599;

@@ -38,6 +38,9 @@ export default function ProjectItem({
                 loading="lazy"
               />
             </div>
+            <span className="timeline-laptop-brand" aria-hidden="true">
+              MacBook Pro
+            </span>
           </div>
           <div className="timeline-laptop-base" aria-hidden="true">
             <span className="timeline-laptop-notch" />

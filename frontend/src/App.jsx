@@ -3,14 +3,17 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { AuthProvider } from './context/AuthContext';
 import AppRoutes from './routes/AppRoutes';
+import { initGlobalScrollReveal } from './utils/scrollRevealObserver';
 
 export default function App() {
   useEffect(() => {
+    const cleanupReveal = initGlobalScrollReveal();
+
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (prefersReducedMotion) return undefined;
+    if (prefersReducedMotion) return cleanupReveal;
 
     const lenis = new Lenis({
       lerp: 0.08,
@@ -33,6 +36,7 @@ export default function App() {
     rafId = requestAnimationFrame(raf);
 
     return () => {
+      cleanupReveal();
       if (rafId) cancelAnimationFrame(rafId);
       if (window.__lenis === lenis) {
         delete window.__lenis;
