@@ -1,11 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { TEAM_DATA } from './teamData';
+import { fetchTeamWithFallback } from '../../utils/siteContent';
 import CircularOrbit from './CircularOrbit';
 import TeamContent from './TeamContent';
 import './Team.css';
 
 export default function Team() {
+  const [members, setMembers] = useState(TEAM_DATA);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    fetchTeamWithFallback().then((list) => {
+      if (active && list.length > 0) {
+        setMembers(list);
+        setActiveIndex((prev) => (prev < list.length ? prev : 0));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(min-width: 768px)').matches
@@ -40,8 +55,8 @@ export default function Team() {
       }
 
       const nextIndex = Math.min(
-        TEAM_DATA.length - 1,
-        Math.round(progress * (TEAM_DATA.length - 1))
+        members.length - 1,
+        Math.round(progress * (members.length - 1))
       );
 
       setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
@@ -71,17 +86,17 @@ export default function Team() {
       mediaQuery.removeEventListener('change', setupScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [members]);
 
   const handleSelectMember = (index) => {
     setActiveIndex(index);
     const section = sectionRef.current;
-    if (section) {
+    if (section && members.length > 1) {
       const totalTrack = section.offsetHeight - window.innerHeight;
       if (totalTrack <= 0) return;
       const sectionTop = section.getBoundingClientRect().top + window.scrollY;
       const targetY =
-        sectionTop + (index / (TEAM_DATA.length - 1)) * totalTrack;
+        sectionTop + (index / (members.length - 1)) * totalTrack;
 
       if (window.__lenis) {
         window.__lenis.scrollTo(targetY, { duration: 1.0 });
@@ -91,7 +106,7 @@ export default function Team() {
     }
   };
 
-  const activeMember = TEAM_DATA[activeIndex];
+  const activeMember = members[activeIndex] || members[0];
 
   return (
     <section
@@ -105,7 +120,7 @@ export default function Team() {
           {/* LEFT: Large Half-Circular Navigation */}
           <div className="saren-team-left">
             <CircularOrbit
-              members={TEAM_DATA}
+              members={members}
               activeIndex={activeIndex}
               onSelect={handleSelectMember}
             />
@@ -115,7 +130,7 @@ export default function Team() {
           <div ref={centerTrackRef} className="saren-team-center">
             {isDesktop ? (
               <div className="team-center-track">
-                {TEAM_DATA.map((member, index) => (
+                {members.map((member, index) => (
                   <div
                     key={member.id}
                     className={`team-center-slide${

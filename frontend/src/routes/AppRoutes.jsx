@@ -7,6 +7,7 @@ const AboutPage = lazy(() => import('../pages/AboutPage'));
 const ServicesPage = lazy(() => import('../pages/ServicesPage'));
 const ProjectsPage = lazy(() => import('../pages/ProjectsPage'));
 const ContactPage = lazy(() => import('../pages/ContactPage'));
+const OwnerPage = lazy(() => import('../pages/OwnerPage'));
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
 
 export default function AppRoutes() {
@@ -19,6 +20,7 @@ export default function AppRoutes() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/owner" element={<OwnerPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

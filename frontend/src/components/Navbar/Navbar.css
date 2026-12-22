@@ -1,30 +1,139 @@
 .saren-navbar {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
   padding: 0;
   z-index: 1000;
-  background: #ffffff;
-  border-bottom: 1px solid rgba(17, 18, 21, 0.08);
-  border-radius: 0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(17, 18, 21, 0.07);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.saren-navbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: rgba(17, 18, 21, 0.09);
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+}
+
+/* Top Utility Bar */
+.saren-topbar {
+  background-color: #111215;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.saren-topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.42rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.saren-topbar-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  letter-spacing: 0.01em;
+  min-width: 0;
+  transition: color 0.2s ease;
+}
+
+.saren-topbar-email span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saren-topbar-email:hover {
+  color: var(--color-primary);
+}
+
+.saren-topbar-mail-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.saren-topbar-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.saren-topbar-social-link {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.saren-topbar-social-link svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.saren-topbar-social-link:hover {
+  color: #ffffff;
+  background-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+  .saren-topbar-inner {
+    padding: 0.38rem 0.85rem;
+    gap: 0.45rem;
+  }
+
+  .saren-topbar-email {
+    font-size: 0.68rem;
+    gap: 0.35rem;
+  }
+
+  .saren-topbar-socials {
+    gap: 0.2rem;
+  }
+
+  .saren-topbar-social-link {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .saren-topbar-social-link svg {
+    width: 0.78rem;
+    height: 0.78rem;
+  }
 }
 
 .saren-navbar-container {
-  max-width: var(--max-width);
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0.5rem 1.25rem;
-  height: 4.5rem;
+  padding: 0.45rem 1.25rem;
+  height: 4.35rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-}
-
-.saren-navbar.is-scrolled {
-  background: rgba(255, 255, 255, 0.85);
-  border-bottom-color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.12);
 }
 
 /* Brand Logo */
@@ -32,17 +141,21 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  background-color: transparent;
+  transition: opacity 0.2s ease;
+}
+
+.saren-logo:hover {
+  opacity: 0.88;
 }
 
 .saren-logo-img {
   display: block;
-  height: 3rem;
+  height: 2.75rem;
   width: auto;
   object-fit: contain;
 }
 
-/* Center Navigation Links */
+/* Center Navigation Pill Dock */
 .saren-nav-center {
   display: none;
 }
@@ -50,80 +163,94 @@
 .saren-nav-list {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 9999px;
+  background: #f4f6f9;
+  border: 1px solid rgba(17, 18, 21, 0.06);
 }
 
 .saren-nav-link {
   position: relative;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: #222222;
-  padding: 0.35rem 0;
-  transition: color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1.05rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #475569;
+  transition:
+    color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
-.saren-nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--color-primary);
-  transition: width var(--transition-fast);
+.saren-nav-link:hover {
+  color: #111215;
+  background-color: rgba(255, 255, 255, 0.65);
 }
 
-.saren-nav-link:hover,
 .saren-nav-link.active,
 .saren-nav-link.is-open {
   color: var(--color-primary);
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.1);
 }
 
-.saren-nav-link:hover::after,
-.saren-nav-link.active::after,
-.saren-nav-link.is-open::after {
-  width: 100%;
+.saren-nav-chevron {
+  font-size: 0.68rem;
+  line-height: 1;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Right Actions */
+.saren-nav-link.is-open .saren-nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* Right Actions & Executive CTA */
 .saren-nav-actions {
   display: none;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   flex-shrink: 0;
-}
-
-.saren-login-link {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-black);
-  transition: color var(--transition-fast);
-}
-
-.saren-login-link:hover,
-.saren-login-link.active {
-  color: var(--color-primary);
 }
 
 .saren-cta-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.625rem 1.4rem;
+  gap: 0.45rem;
+  padding: 0.62rem 1.35rem;
   border-radius: 9999px;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  font-size: 0.875rem;
+  background-color: #111215;
+  color: #ffffff;
+  font-size: 0.86rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  border: 1px solid var(--color-primary);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  letter-spacing: 0.01em;
+  border: 1px solid #111215;
+  box-shadow: 0 8px 18px -8px rgba(17, 18, 21, 0.35);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
 }
 
 .saren-cta-btn:hover {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
   transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(255, 90, 0, 0.42);
+}
+
+.saren-cta-arrow {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saren-cta-btn:hover .saren-cta-arrow {
+  transform: translateX(3px);
 }
 
 /* Mobile Hamburger */
@@ -135,26 +262,28 @@
   gap: 5px;
   width: 2.5rem;
   height: 2.5rem;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #f4f6f9;
+  border: 1px solid rgba(17, 18, 21, 0.1);
   border-radius: 9999px;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .saren-hamburger:hover {
   border-color: var(--color-primary);
+  background: #ffffff;
 }
 
 .saren-hamburger-line {
-  width: 1.15rem;
-  height: 2px;
-  background-color: #222222;
+  width: 1.1rem;
+  height: 1.8px;
+  background-color: #111215;
   border-radius: 2px;
   transition: transform 0.3s ease, opacity 0.25s ease;
 }
 
 .saren-hamburger.is-open .saren-hamburger-line:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(6.8px) rotate(45deg);
 }
 
 .saren-hamburger.is-open .saren-hamburger-line:nth-child(2) {
@@ -162,7 +291,7 @@
 }
 
 .saren-hamburger.is-open .saren-hamburger-line:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-6.8px) rotate(-45deg);
 }
 
 /* Desktop About Hover Mega-Dropdown */
@@ -177,23 +306,22 @@
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid transparent;
-  border-radius: 0;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.12);
   transition: max-height 0.35s ease, opacity 0.3s ease, border-color 0.3s ease;
 }
 
 .saren-mobile-drawer.is-open {
   max-height: 28rem;
   opacity: 1;
-  border-bottom-color: rgba(255, 255, 255, 0.9);
+  border-bottom-color: rgba(17, 18, 21, 0.08);
 }
 
 .saren-mobile-list {
-  padding: 0.85rem 1.5rem 0.5rem;
+  padding: 0.75rem 1.25rem 0.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -201,58 +329,49 @@
 
 .saren-mobile-link {
   display: block;
-  padding: 0.75rem 0.5rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
   font-size: 0.95rem;
-  font-weight: 500;
-  color: #222222;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  transition: color var(--transition-fast), padding-left var(--transition-fast);
+  font-weight: 600;
+  color: #334155;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    padding-left 0.2s ease;
 }
 
 .saren-mobile-link:hover,
 .saren-mobile-link.active {
   color: var(--color-primary);
-  padding-left: 0.85rem;
+  background: rgba(255, 90, 0, 0.07);
+  padding-left: 1.15rem;
 }
 
 .saren-mobile-actions {
-  padding: 1rem 1.5rem 1.25rem;
+  padding: 0.75rem 1.25rem 1.25rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.saren-mobile-login {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-black);
-  transition: color var(--transition-fast);
-}
-
-.saren-mobile-login:hover,
-.saren-mobile-login.active {
-  color: var(--color-primary);
 }
 
 .saren-mobile-cta {
-  flex: 1;
-  text-align: center;
+  width: 100%;
+  justify-content: center;
+  padding: 0.82rem 1.4rem;
 }
 
 /* Desktop Breakpoint */
 @media (min-width: 900px) {
-  .saren-navbar {
-    padding: 0;
+  .saren-topbar-inner {
+    padding: 0.42rem 2rem;
   }
 
   .saren-navbar-container {
     padding: 0.5rem 2rem;
-    height: 4.75rem;
+    height: 4.65rem;
   }
 
   .saren-logo-img {
-    height: 3.35rem;
+    height: 3.1rem;
   }
 
   .saren-nav-center {
@@ -268,81 +387,91 @@
     display: none;
   }
 
-  .saren-about-dropdown {
+  .saren-nav-item-dropdown {
+    position: relative;
+  }
+
+  .saren-dropdown-menu {
     position: absolute;
-    top: calc(100% + 0.5rem);
-    left: 1rem;
-    right: 1rem;
-    display: block;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    background: rgba(255, 255, 255, 0.96);
+    top: calc(100% + 0.65rem);
+    left: 0;
+    min-width: 235px;
+    padding: 0.42rem;
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(17, 18, 21, 0.08);
-    border-radius: 24px;
-    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+    box-shadow:
+      0 18px 40px -12px rgba(15, 23, 42, 0.16),
+      0 2px 8px rgba(15, 23, 42, 0.04);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateY(-8px);
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top left;
     transition:
-      opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0.24s ease;
+      opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.18s ease;
+    z-index: 1001;
   }
 
-  /* Invisible hover bridge across the gap between navbar pill and dropdown */
-  .saren-about-dropdown::before {
+  /* Invisible hover bridge across the gap between nav pill and dropdown */
+  .saren-dropdown-menu::before {
     content: '';
     position: absolute;
-    top: -14px;
+    top: -12px;
     left: 0;
     right: 0;
-    height: 14px;
+    height: 12px;
   }
 
-  .saren-about-dropdown.is-open {
+  .saren-dropdown-menu.is-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
-  .saren-about-dropdown-inner {
-    padding: 2.25rem 3rem 2.75rem;
-    display: grid;
-    grid-template-columns: minmax(220px, 320px) minmax(180px, 260px);
-    gap: 4rem;
-  }
-
-  .saren-about-heading {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #9ca3af;
-    margin-bottom: 1.25rem;
-  }
-
-  .saren-about-list {
+  .saren-dropdown-list {
     display: flex;
     flex-direction: column;
-    gap: 1.05rem;
+    gap: 0.15rem;
   }
 
-  .saren-about-item-link {
-    display: inline-block;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #222222;
+  .saren-dropdown-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.56rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
     transition:
-      color var(--transition-fast),
-      transform var(--transition-fast);
+      background-color 0.16s ease,
+      color 0.16s ease;
   }
 
-  .saren-about-item-link:hover {
+  .saren-dropdown-link:hover {
+    background-color: #f4f6f9;
     color: var(--color-primary);
-    transform: translateX(4px);
+  }
+
+  .saren-dropdown-arrow {
+    font-size: 0.78rem;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .saren-dropdown-link:hover .saren-dropdown-arrow {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

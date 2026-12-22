@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import HalftoneWordmarkFooter from '../components/Footer/HalftoneWordmarkFooter';
 import { TEAM_DATA } from '../components/Team/teamData';
+import { fetchTeamWithFallback } from '../utils/siteContent';
 import './AboutPage.css';
 
 const MANIFESTO_TABS = [
@@ -35,8 +36,21 @@ const DISCIPLINES = [
 ];
 
 export default function AboutPage() {
+  const [teamMembers, setTeamMembers] = useState(TEAM_DATA);
   const [activeMemberIdx, setActiveMemberIdx] = useState(0);
   const { hash } = useLocation();
+
+  useEffect(() => {
+    let active = true;
+    fetchTeamWithFallback().then((list) => {
+      if (active && list.length > 0) {
+        setTeamMembers(list);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (hash) {
@@ -235,7 +249,7 @@ export default function AboutPage() {
                 role="tablist"
                 aria-label="Team Members"
               >
-                {TEAM_DATA.map((member, index) => {
+                {teamMembers.map((member, index) => {
                   const isActive = activeMemberIdx === index;
                   return (
                     <button
@@ -279,7 +293,7 @@ export default function AboutPage() {
               {/* Right: Active Team Member Spotlight */}
               {(() => {
                 const activeMember =
-                  TEAM_DATA[activeMemberIdx] || TEAM_DATA[0];
+                  teamMembers[activeMemberIdx] || teamMembers[0];
                 return (
                   <article
                     className="about-directory-spotlight"
@@ -305,7 +319,7 @@ export default function AboutPage() {
                         )}
                         <span className="about-spot-num-badge">
                           {activeMember.number} /{' '}
-                          {String(TEAM_DATA.length).padStart(2, '0')}
+                          {String(teamMembers.length).padStart(2, '0')}
                         </span>
                       </div>
 

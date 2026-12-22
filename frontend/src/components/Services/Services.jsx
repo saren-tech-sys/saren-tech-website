@@ -2,11 +2,28 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckIcon } from '../common/Icons';
 import { SERVICES_DATA } from '../../data/servicesData';
+import { fetchServicesWithFallback } from '../../utils/siteContent';
 import ServiceVisual from './ServiceVisual';
 import './Services.css';
 
 export default function Services() {
+  const [services, setServices] = useState(SERVICES_DATA);
   const [activeId, setActiveId] = useState(SERVICES_DATA[0].id);
+
+  useEffect(() => {
+    let active = true;
+    fetchServicesWithFallback().then((list) => {
+      if (active && list.length > 0) {
+        setServices(list);
+        setActiveId((prev) =>
+          list.some((s) => s.id === prev) ? prev : list[0].id
+        );
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const sectionRef = useRef(null);
   const rightContainerRef = useRef(null);
   const itemRefs = useRef({});
@@ -39,11 +56,11 @@ export default function Services() {
         }
 
         const activeIndex = Math.min(
-          SERVICES_DATA.length - 1,
-          Math.floor(progress * SERVICES_DATA.length * 0.999)
+          services.length - 1,
+          Math.floor(progress * services.length * 0.999)
         );
-        const nextId = SERVICES_DATA[activeIndex].id;
-        setActiveId((prev) => (prev === nextId ? prev : nextId));
+        const nextId = services[activeIndex]?.id;
+        if (nextId) setActiveId((prev) => (prev === nextId ? prev : nextId));
       });
     };
 
@@ -95,7 +112,7 @@ export default function Services() {
           }
         );
 
-        SERVICES_DATA.forEach((service) => {
+        services.forEach((service) => {
           const el = itemRefs.current[service.id];
           if (el) observer.observe(el);
         });
@@ -111,11 +128,11 @@ export default function Services() {
       if (observer) observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [services]);
 
   const handleSelectService = (id) => {
     setActiveId(id);
-    const index = SERVICES_DATA.findIndex((item) => item.id === id);
+    const index = services.findIndex((item) => item.id === id);
     const section = sectionRef.current;
 
     if (
@@ -126,7 +143,7 @@ export default function Services() {
       const totalTrack = section.offsetHeight - window.innerHeight;
       const sectionTop = section.getBoundingClientRect().top + window.scrollY;
       const targetY =
-        sectionTop + ((index + 0.5) / SERVICES_DATA.length) * totalTrack;
+        sectionTop + ((index + 0.5) / services.length) * totalTrack;
       if (window.__lenis) {
         window.__lenis.scrollTo(targetY, { duration: 1.0 });
       } else {
@@ -160,7 +177,7 @@ export default function Services() {
             {/* Left Side (40%): Stationary Visual Diagram */}
             <div className="saren-services-left">
               <ServiceVisual
-                services={SERVICES_DATA}
+                services={services}
                 activeId={activeId}
                 onSelect={handleSelectService}
               />
@@ -172,7 +189,7 @@ export default function Services() {
               className="saren-services-right"
               aria-label="Services list"
             >
-              {SERVICES_DATA.map((service) => {
+              {services.map((service) => {
                 const isActive = service.id === activeId;
                 const Icon = service.icon;
                 return (

@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL, SOCIAL_URLS } from '../../utils/constants';
+import { fetchSiteSettingsWithFallback } from '../../utils/siteContent';
 import './HalftoneWordmarkFooter.css';
 
 const PRESETS = {
@@ -14,10 +15,10 @@ const DEFAULT_COLUMNS = [
   {
     title: 'Services',
     links: [
-      { label: 'Website Development', href: '/services' },
-      { label: 'Mobile App Development', href: '/services' },
-      { label: 'Custom Software', href: '/services' },
-      { label: 'Digital Marketing', href: '/services' },
+      { label: 'Website Development', href: '/services#service-website-development' },
+      { label: 'Mobile App Development', href: '/services#service-mobile-app-development' },
+      { label: 'Custom Software', href: '/services#service-custom-software-development' },
+      { label: 'Digital Marketing', href: '/services#service-digital-marketing' },
     ],
   },
   {
@@ -25,16 +26,16 @@ const DEFAULT_COLUMNS = [
     links: [
       { label: 'About Us', href: '/about' },
       { label: 'Latest Works', href: '/projects' },
-      { label: 'Team', href: '#team' },
-      { label: 'FAQ', href: '#faq' },
+      { label: 'Team', href: '/#team' },
+      { label: 'FAQ', href: '/#faq' },
     ],
   },
   {
     title: 'Connect',
     links: [
       { label: "Let's Talk", href: '/contact' },
-      { label: 'Client Reviews', href: '#reviews' },
-      { label: 'Instagram', href: SOCIAL_URLS.instagram, external: true },
+      { label: 'Client Reviews', href: '/#reviews' },
+      { label: 'Instagram', socialKey: 'instagram', href: SOCIAL_URLS.instagram, external: true },
     ],
   },
 ];
@@ -165,6 +166,39 @@ export default function HalftoneWordmarkFooter({
   const colors = { ...(PRESETS[preset] || PRESETS.night), ...(palette || {}) };
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
+  const [siteInfo, setSiteInfo] = useState({
+    email: CONTACT_EMAIL,
+    socials: SOCIAL_URLS,
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetchSiteSettingsWithFallback().then((info) => {
+      if (active) setSiteInfo(info);
+    });
+    const handleHashLinkClick = (href) => {
+    if (!href || !href.includes('#')) return;
+    const [path, hashPart] = href.split('#');
+    const targetPath = path || '/';
+    if (
+      window.location.pathname === targetPath &&
+      window.location.hash === `#${hashPart}`
+    ) {
+      const target = document.getElementById(hashPart);
+      if (target) {
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { duration: 1.0 });
+        } else {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+  };
+
+  return () => {
+      active = false;
+    };
+  }, []);
   const opts = useRef({
     colors,
     dotGap,
@@ -447,7 +481,26 @@ export default function HalftoneWordmarkFooter({
       });
     }
 
-    return () => {
+    const handleHashLinkClick = (href) => {
+    if (!href || !href.includes('#')) return;
+    const [path, hashPart] = href.split('#');
+    const targetPath = path || '/';
+    if (
+      window.location.pathname === targetPath &&
+      window.location.hash === `#${hashPart}`
+    ) {
+      const target = document.getElementById(hashPart);
+      if (target) {
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { duration: 1.0 });
+        } else {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+  };
+
+  return () => {
       alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -463,6 +516,25 @@ export default function HalftoneWordmarkFooter({
       window.__lenis.scrollTo(0, { duration: 1.2 });
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleHashLinkClick = (href) => {
+    if (!href || !href.includes('#')) return;
+    const [path, hashPart] = href.split('#');
+    const targetPath = path || '/';
+    if (
+      window.location.pathname === targetPath &&
+      window.location.hash === `#${hashPart}`
+    ) {
+      const target = document.getElementById(hashPart);
+      if (target) {
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { duration: 1.0 });
+        } else {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
     }
   };
 
@@ -484,8 +556,8 @@ export default function HalftoneWordmarkFooter({
         <div className="hwf-brand">
           <strong>{label}</strong>
           <span>{meta}</span>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="hwf-email">
-            {CONTACT_EMAIL}
+          <a href={`mailto:${siteInfo.email}`} className="hwf-email">
+            {siteInfo.email}
           </a>
         </div>
 
@@ -493,21 +565,31 @@ export default function HalftoneWordmarkFooter({
           <nav className="hwf-col" key={col.title} aria-label={col.title}>
             <h3>{col.title}</h3>
             <ul>
-              {col.links.map((l) => (
-                <li key={l.label}>
-                  {l.href && l.href.startsWith('/') ? (
-                    <Link to={l.href}>{l.label}</Link>
-                  ) : (
-                    <a
-                      href={l.href || '#'}
-                      target={l.external ? '_blank' : undefined}
-                      rel={l.external ? 'noreferrer' : undefined}
-                    >
-                      {l.label}
-                    </a>
-                  )}
-                </li>
-              ))}
+              {col.links.map((l) => {
+                const resolvedHref = l.socialKey
+                  ? siteInfo.socials[l.socialKey] || l.href
+                  : l.href;
+                return (
+                  <li key={l.label}>
+                    {resolvedHref && resolvedHref.startsWith('/') ? (
+                      <Link
+                        to={resolvedHref}
+                        onClick={() => handleHashLinkClick(resolvedHref)}
+                      >
+                        {l.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={resolvedHref || '#'}
+                        target={l.external ? '_blank' : undefined}
+                        rel={l.external ? 'noreferrer' : undefined}
+                      >
+                        {l.label}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         ))}
@@ -518,7 +600,7 @@ export default function HalftoneWordmarkFooter({
           {FOOTER_SOCIALS.map((item) => (
             <a
               key={item.id}
-              href={item.href}
+              href={siteInfo.socials[item.id] || item.href}
               target="_blank"
               rel="noreferrer"
               className="hwf-social-link"
