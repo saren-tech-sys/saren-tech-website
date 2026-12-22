@@ -1,13 +1,54 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { cachedApiGet, getCachedEndpointData } from '../../utils/siteContent';
 import { PROJECTS_DATA } from '../../data/projectsData';
 import ProjectItem from './ProjectItem';
 import './Portfolio.css';
 
+function mapProjects(list) {
+  return list.map((item) => ({
+    id: `api-project-${item.id}`,
+    title: item.title,
+    category: item.category,
+    screenshot:
+      item.thumbnail ||
+      item.thumbnail_url ||
+      PROJECTS_DATA[0].screenshot,
+    description: item.summary,
+    techStack: item.tech_stack
+      ? item.tech_stack
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean)
+      : ['Web App'],
+    liveUrl: item.live_url || null,
+  }));
+}
+
 export default function Portfolio() {
+  const [projects, setProjects] = useState(() => {
+    const cached = getCachedEndpointData('/projects/');
+    const list = Array.isArray(cached) ? cached : cached?.results || [];
+    return list.length > 0 ? mapProjects(list) : PROJECTS_DATA;
+  });
   const [visibleIds, setVisibleIds] = useState(() => new Set());
   const [activeId, setActiveId] = useState(null);
   const [carGlowBurst, setCarGlowBurst] = useState(false);
+  useEffect(() => {
+    let active = true;
+    cachedApiGet('/projects/')
+      .then((data) => {
+        const list = Array.isArray(data) ? data : data?.results || [];
+        if (active && list.length > 0) {
+          setProjects(mapProjects(list));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   useEffect(() => {
     if (!activeId) return undefined;
     setCarGlowBurst(true);
@@ -41,7 +82,7 @@ export default function Portfolio() {
       }
     );
 
-    PROJECTS_DATA.forEach((project) => {
+    projects.forEach((project) => {
       const el = itemRefs.current[project.id];
       if (!el) return;
       revealObserver.observe(el);
@@ -60,7 +101,7 @@ export default function Portfolio() {
       const carCenterY = lineRect.top + carY + carEl.offsetHeight * 0.5;
 
       let matchedId = null;
-      PROJECTS_DATA.forEach((project) => {
+      projects.forEach((project) => {
         const el = itemRefs.current[project.id];
         if (!el) return;
         const r = el.getBoundingClientRect();
@@ -145,17 +186,17 @@ export default function Portfolio() {
       window.removeEventListener('resize', onScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [projects]);
 
   return (
     <section
       className="saren-portfolio-section"
       id="projects"
-      aria-label="Latest Works"
+      aria-label="Client Projects"
     >
       <div className="saren-portfolio-container">
         <div className="saren-portfolio-header">
-          <h2 className="saren-portfolio-heading">Latest Works</h2>
+          <h2 className="saren-portfolio-heading">Client Projects</h2>
         </div>
 
         <div ref={timelineRef} className="saren-timeline">
@@ -218,7 +259,7 @@ export default function Portfolio() {
           </div>
 
           <div className="saren-timeline-items">
-            {PROJECTS_DATA.map((project, index) => (
+            {projects.map((project, index) => (
               <ProjectItem
                 key={project.id}
                 project={project}
@@ -235,7 +276,7 @@ export default function Portfolio() {
 
         <div className="saren-portfolio-cta">
           <Link to="/projects" className="saren-portfolio-view-more">
-            View More
+            Explore All Client Work
             <span className="saren-portfolio-arrow" aria-hidden="true">
               &rarr;
             </span>

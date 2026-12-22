@@ -1,11 +1,27 @@
+import { useEffect, useState } from 'react';
 import { WHATSAPP_NUMBER } from '../../utils/constants';
+import { fetchSiteSettingsWithFallback } from '../../utils/siteContent';
 import './WhatsAppFloat.css';
 
 const DEFAULT_MESSAGE = "Hi SAREN TECH, I'd like to discuss a project.";
 
 export default function WhatsAppFloat() {
-  const href = WHATSAPP_NUMBER
-    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`
+  const [waNumber, setWaNumber] = useState(WHATSAPP_NUMBER);
+
+  useEffect(() => {
+    let active = true;
+    fetchSiteSettingsWithFallback().then((info) => {
+      if (active && info.whatsappNumber !== undefined) {
+        setWaNumber(info.whatsappNumber);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const href = waNumber
+    ? `https://wa.me/${waNumber}?text=${encodeURIComponent(DEFAULT_MESSAGE)}`
     : `https://wa.me/?text=${encodeURIComponent(DEFAULT_MESSAGE)}`;
 
   return (

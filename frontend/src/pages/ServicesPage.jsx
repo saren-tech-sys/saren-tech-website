@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar/Navbar';
 import HalftoneWordmarkFooter from '../components/Footer/HalftoneWordmarkFooter';
 import { CheckIcon } from '../components/common/Icons';
 import { SERVICES_DATA } from '../data/servicesData';
+import { fetchServicesWithFallback } from '../utils/siteContent';
 import servicesHeroImg from '../assets/services/services-hero.png';
 import './ServicesPage.css';
 
@@ -73,17 +74,40 @@ const ENGAGEMENT_MODELS = [
 ];
 
 export default function ServicesPage() {
+  const { hash } = useLocation();
+  const [services, setServices] = useState(SERVICES_DATA);
   const [selectedId, setSelectedId] = useState('all');
   const [mobileExpandedId, setMobileExpandedId] = useState(SERVICES_DATA[0].id);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    let active = true;
+    fetchServicesWithFallback().then((list) => {
+      if (active && list.length > 0) {
+        setServices(list);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.replace('#', ''));
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [hash]);
 
   const visibleServices =
     selectedId === 'all'
-      ? SERVICES_DATA
-      : SERVICES_DATA.filter((service) => service.id === selectedId);
+      ? services
+      : services.filter((service) => service.id === selectedId);
 
   return (
     <div className="services-page">
@@ -142,9 +166,9 @@ export default function ServicesPage() {
                   }`}
                 onClick={() => setSelectedId('all')}
               >
-                All Services ({SERVICES_DATA.length})
+                All Services ({services.length})
               </button>
-              {SERVICES_DATA.map((service) => (
+              {services.map((service) => (
                 <button
                   key={service.id}
                   type="button"
@@ -175,7 +199,7 @@ export default function ServicesPage() {
                 const isExpanded =
                   selectedId !== 'all' || mobileExpandedId === service.id;
                 const serviceNum = String(
-                  SERVICES_DATA.findIndex((s) => s.id === service.id) + 1
+                  services.findIndex((s) => s.id === service.id) + 1
                 ).padStart(2, '0');
 
                 return (

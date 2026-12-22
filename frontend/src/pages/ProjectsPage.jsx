@@ -4,12 +4,39 @@ import Navbar from '../components/Navbar/Navbar';
 import HalftoneWordmarkFooter from '../components/Footer/HalftoneWordmarkFooter';
 import ProjectItem from '../components/Portfolio/ProjectItem';
 import TimelineCar from '../components/Portfolio/TimelineCar';
+import { cachedApiGet, getCachedEndpointData } from '../utils/siteContent';
 import { PROJECTS_DATA } from '../data/projectsData';
 import '../components/Portfolio/Portfolio.css';
 import './ProjectsPage.css';
 
+function mapProjects(list) {
+  return list.map((item) => ({
+    id: `api-project-${item.id}`,
+    title: item.title,
+    category: item.category,
+    screenshot:
+      item.thumbnail ||
+      item.thumbnail_url ||
+      PROJECTS_DATA[0].screenshot,
+    description: item.summary,
+    techStack: item.tech_stack
+      ? item.tech_stack
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean)
+      : ['Web App'],
+    liveUrl: item.live_url || null,
+  }));
+}
+
 export default function ProjectsPage() {
+  const [projects, setProjects] = useState(() => {
+    const cached = getCachedEndpointData('/projects/');
+    const list = Array.isArray(cached) ? cached : cached?.results || [];
+    return list.length > 0 ? mapProjects(list) : PROJECTS_DATA;
+  });
   const [activeCategory, setActiveCategory] = useState('All');
+  const [showAll, setShowAll] = useState(false);
   const [visibleIds, setVisibleIds] = useState(() => new Set());
   const [activeId, setActiveId] = useState(null);
   const [carGlowBurst, setCarGlowBurst] = useState(false);
@@ -27,19 +54,36 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let active = true;
+    cachedApiGet('/projects/')
+      .then((data) => {
+        const list = Array.isArray(data) ? data : data?.results || [];
+        if (active && list.length > 0) {
+          setProjects(mapProjects(list));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
   const categories = useMemo(
-    () => ['All', ...new Set(PROJECTS_DATA.map((p) => p.category))],
-    []
+    () => ['All', ...new Set(projects.map((p) => p.category))],
+    [projects]
+  );
+
+  const filteredProjects = useMemo(
+    () =>
+      activeCategory === 'All'
+        ? projects
+        : projects.filter((p) => p.category === activeCategory),
+    [activeCategory, projects]
   );
 
   const visibleProjects = useMemo(
-    () =>
-      activeCategory === 'All'
-        ? PROJECTS_DATA
-        : PROJECTS_DATA.filter((p) => p.category === activeCategory),
-    [activeCategory]
+    () => (showAll ? filteredProjects : filteredProjects.slice(0, 2)),
+    [filteredProjects, showAll]
   );
 
   useEffect(() => {
@@ -199,7 +243,10 @@ export default function ProjectsPage() {
                   className={`projects-page-filter-btn ${
                     activeCategory === cat ? 'is-active' : ''
                   }`}
-                  onClick={() => setActiveCategory(cat)}
+                  onClick={() => {
+                    setActiveCategory(cat);
+                    setShowAll(false);
+                  }}
                 >
                   {cat}
                 </button>
@@ -237,6 +284,18 @@ export default function ProjectsPage() {
                 ))}
               </div>
             </div>
+
+            {!showAll && filteredProjects.length > 2 && (
+              <div className="projects-see-more-wrap">
+                <button
+                  type="button"
+                  className="projects-see-more-btn"
+                  onClick={() => setShowAll(true)}
+                >
+                  See More Projects ({filteredProjects.length - 2}) &darr;
+                </button>
+              </div>
+            )}
           </div>
         </section>
 
@@ -258,6 +317,18 @@ export default function ProjectsPage() {
                 Explore Services
               </Link>
             </div>
+
+            {!showAll && filteredProjects.length > 2 && (
+              <div className="projects-see-more-wrap">
+                <button
+                  type="button"
+                  className="projects-see-more-btn"
+                  onClick={() => setShowAll(true)}
+                >
+                  See More Projects ({filteredProjects.length - 2}) &darr;
+                </button>
+              </div>
+            )}
           </div>
         </section>
       </main>

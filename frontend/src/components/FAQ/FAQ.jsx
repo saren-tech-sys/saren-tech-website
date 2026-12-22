@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { cachedApiGet, getCachedEndpointData } from '../../utils/siteContent';
 import { FAQ_DATA } from './faqData';
 import './FAQ.css';
 
@@ -19,8 +20,36 @@ export function BlurredStagger({ text }) {
   );
 }
 
+function mapFaqs(list) {
+  return list.map((item) => ({
+    id: `api-faq-${item.id}`,
+    question: item.question,
+    answer: item.answer,
+  }));
+}
+
 export default function FAQ() {
+  const [faqs, setFaqs] = useState(() => {
+    const cached = getCachedEndpointData('/faqs/');
+    const list = Array.isArray(cached) ? cached : cached?.results || [];
+    return list.length > 0 ? mapFaqs(list) : FAQ_DATA;
+  });
   const [openId, setOpenId] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    cachedApiGet('/faqs/')
+      .then((data) => {
+        const list = Array.isArray(data) ? data : data?.results || [];
+        if (active && list.length > 0) {
+          setFaqs(mapFaqs(list));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const toggleItem = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -51,7 +80,7 @@ export default function FAQ() {
 
           {/* Right Column: Minimal Line Accordion with Text Reveal */}
           <div className="saren-faq-right">
-            {FAQ_DATA.map((item) => {
+            {faqs.map((item) => {
               const isOpen = openId === item.id;
               return (
                 <div
